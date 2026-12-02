@@ -1,0 +1,574 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Psicoweb · diciembre 2026</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F8FB;--card:#fff;--tinta:#002039;--suave:#5C6E82;--linea:#D6E2EC;--acento:#117CC2;--cian:#00A6E8;--marino:#002039;--ok:#0E7A4F;--okf:#E2F4EC;--av:#9A5B00;--avf:#FFF1DC;--gr:#6B7785;--grf:#ECEFF2;--vz:#5B3FA8;--vzf:#EEE8FB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06131F;--card:#0C1E2E;--tinta:#E8F0F7;--suave:#9FB3C6;--linea:#1D3347;--acento:#4DD0F5;--cian:#4DD0F5;--marino:#001629;--ok:#5FD3A1;--okf:#0E2E22;--av:#F2B45A;--avf:#33240E;--gr:#A9B4BF;--grf:#1A2733;--vz:#B9A6F2;--vzf:#231A3D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#06131F;--card:#0C1E2E;--tinta:#E8F0F7;--suave:#9FB3C6;--linea:#1D3347;--acento:#4DD0F5;--cian:#4DD0F5;--marino:#001629;--ok:#5FD3A1;--okf:#0E2E22;--av:#F2B45A;--avf:#33240E;--gr:#A9B4BF;--grf:#1A2733;--vz:#B9A6F2;--vzf:#231A3D;color-scheme:dark}
+body{background:var(--bg);color:var(--tinta);font:16px/1.55 "Open Sans",system-ui,sans-serif}
+.top{background:var(--marino);color:#fff;padding-block:28px 22px}
+.w{max-width:980px;margin:0 auto;padding-inline:16px}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,5vw,38px);font-weight:800} .top p{color:#B0C4D6;margin:6px 0 0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px} nav a{color:#fff;border:1px solid #2E5677;border-radius:99px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px}
+h2{font-size:22px;font-weight:800;margin:34px 0 14px}
+.pz{background:var(--card);border:1px solid var(--linea);border-radius:16px;padding:18px;margin-bottom:16px;min-width:0}
+.pz header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.fecha{font-weight:700;color:var(--acento);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.linea{color:var(--suave);font-size:14px;margin-top:4px} h3{font-size:20px;font-weight:800;margin:4px 0 12px}
+.est{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px}
+.est.listo{background:var(--okf);color:var(--ok)} .est.grabar{background:var(--avf);color:var(--av)} .est.voz{background:var(--vzf);color:var(--vz)} .est.pasado,.est.diseno{background:var(--grf);color:var(--gr)}
+.tira{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.tira a{flex:0 0 auto;width:min(42vw,200px);scroll-snap-align:start;position:relative;display:block}
+.tira img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid var(--linea);display:block}
+.tira span{position:absolute;left:6px;top:6px;background:rgba(0,32,57,.85);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px}
+.acc{margin:10px 0 4px} .bt{display:inline-block;background:var(--acento);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px}
+:root[data-theme="dark"] .bt{color:#001629} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bt{color:#001629}}
+.tx-cab{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.cp{font:600 13px "Open Sans",sans-serif;background:transparent;color:var(--acento);border:1px solid var(--acento);border-radius:8px;padding:5px 10px;cursor:pointer}
+.tx,.guion{white-space:pre-wrap;background:var(--bg);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;margin-top:8px;font-size:15px;overflow-wrap:anywhere}
+details{margin-top:10px} summary{cursor:pointer;font-weight:600;color:var(--acento)}
+.fu{color:var(--suave);font-size:13px;margin:8px 0 0}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0 18px}
+.cifras div{background:var(--card);border:1px solid var(--linea);border-radius:12px;padding:12px} .cifras b{display:block;font:800 28px "Plus Jakarta Sans",sans-serif;color:var(--acento);font-variant-numeric:tabular-nums} .cifras span{color:var(--suave);font-size:14px}
+.nota{background:var(--card);border-left:4px solid var(--cian);border-radius:8px;padding:12px 14px;margin:10px 0}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--linea);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px} th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--suave);text-transform:uppercase;letter-spacing:.04em} .nw{white-space:nowrap}
+.cu,.como{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.cu.psw{background:#DDEFFB;color:#07416B} .cu.rb{background:#F5ECD3;color:#6B5310}
+.como.camara{background:var(--avf);color:var(--av)} .como.voz,.como.lee{background:var(--vzf);color:var(--vz)}
+footer{color:var(--suave);font-size:13px;padding-block:30px}
+</style>
+<div class="top"><div class="w"><h1>Psicoweb · diciembre 2026</h1><p>Carruseles, textos de publicación y lo que hay que grabar. Para Facebook: láminas fijas, cada una se entiende sola.</p>
+<nav><a href="#carruseles">Carruseles y textos</a><a href="#grabar">Para grabar o voz en off</a></nav></div></div>
+<main class="w">
+<h2 id="carruseles">Carruseles y textos</h2>
+<p class="nota">Lunes: caso real, sin vender. Martes: antes de contratar, con DEMO. 8 carruseles listos para publicar. Toque una lámina para verla en alta calidad; el botón azul baja el carrusel completo.</p>
+<section class="sem"><h2>Semana del 1 de diciembre</h2><article class="pz" id="d1"><header><div class="fecha">Martes 1 de diciembre</div><span class="est pasado">Pasó la fecha sin publicar</span></header><div class="linea">Antes de contratar</div><h3>Seis cosas que debe tener por escrito antes de publicar una vacante</h3><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">📝 Muchas contrataciones fallan antes de la primera entrevista: en el momento en que nadie escribió qué se buscaba.
+
+Cuando el perfil está solo en la cabeza de la jefatura, cada entrevistador evalúa una cosa diferente y al final gana quien cayó mejor.
+
+✅ En el carrusel van seis cosas para dejar por escrito antes de publicar. En Psicoweb, ese perfil se convierte en la batería de evaluación: psicometría, competencias (LPC), honestidad (TPS), conocimientos (CONOCIWEB) y muchas herramientas más.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Contratación #RecursosHumanos #Psicoweb #CostaRica</div></article><article class="pz" id="d2"><header><div class="fecha">Miércoles 2 de diciembre</div><span class="est pasado">Pasó la fecha</span></header><div class="linea">Liderazgo que ejecuta · Voz en off</div><h3>El día que alguien se atrevió a poner un rojo</h3><details><summary>Guion del video</summary><div class="guion">Ford, dos mil seis. La empresa estaba en crisis y, en las reuniones de seguimiento, todos los indicadores salían en verde.
+
+Alan Mulally acababa de llegar a dirigirla. Cada jefe presentaba su parte con tres colores: verde, va bien; amarillo, hay riesgo; rojo, hay un problema. Y nadie ponía un rojo.
+
+Hasta que uno se atrevió. Mark Fields mostró en rojo el lanzamiento de un vehículo. Él mismo contó que hubo un silencio total.
+
+Entonces Mulally empezó a aplaudir.
+
+Ese aplauso les dijo a todos que aquí se puede decir la verdad. Y lo que se dice a tiempo, se puede arreglar.
+
+En dos mil nueve, Ford reportó su primer año completo con ganancias desde dos mil cinco.
+
+No fue solo por un aplauso. Pero una estrategia no se ejecuta con información maquillada.
+
+¿Eso se entrena? Sí. Primero se mide: cómo reacciona esa jefatura ante una mala noticia, cómo decide bajo presión, cómo escucha. Después se trabaja con ella. Y se vuelve a medir.
+
+Psicoweb mide. Rebe Bustamante y su equipo acompañan el cambio.
+
+Escriba DEMO y le contamos cómo se haría con sus jefaturas.</div></details><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🔴 En las reuniones de Ford todos los indicadores salían en verde… mientras la empresa estaba en crisis.
+
+Hasta que un director se atrevió a poner un rojo. Hubo silencio. Y Alan Mulally, que acababa de llegar a dirigir, empezó a aplaudir.
+
+En 2009, Ford reportó su primer año completo con ganancias desde 2005. No fue solo por ese aplauso, pero ninguna estrategia se ejecuta con información maquillada.
+
+✅ Un liderazgo así se entrena: se mide cómo reacciona la jefatura ante una mala noticia, se trabaja con ella y se vuelve a medir. Psicoweb mide; Rebe Bustamante y su equipo acompañan el cambio.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Liderazgo #Ejecución #Psicoweb #CostaRica</div><p class="fu">Fuente: Fortune, 20-dic-2010 (el relato de Mark Fields) · IMD, 2-oct-2024 (los tres colores) · Ford, comunicado del 28-ene-2010 (resultados 2009).</p></article><article class="pz" id="d4"><header><div class="fecha">Viernes 4 de diciembre</div><span class="est grabar">Por grabar · Gerson fuera</span></header><div class="linea">Rebe a cámara · análisis · A cámara</div><h3>La cuenta que casi nadie hace</h3><details><summary>Guion del video</summary><div class="guion">Le voy a hacer una cuenta que casi ninguna empresa hace.
+
+Una persona con un salario de quinientos mil colones. Entra, no funciona y se va a los tres meses.
+
+¿Cuánto costó? No son solo los salarios que ya le pagó. Es volver a publicar, volver a entrevistar, volver a inducir, y el trabajo que otros tuvieron que cubrir.
+
+Con ese salario, cada salida le cuesta entre setecientos cincuenta mil y un millón y medio de colones.
+
+Ahora multiplique. ¿Cuántas personas se le fueron este año? Si fueron cinco, hablamos de entre tres millones setecientos cincuenta mil y siete millones y medio.
+
+Entonces el análisis cambia. La pregunta ya no es cuánto cuesta evaluar. Es cuánto le está costando no hacerlo.
+
+Yo no le voy a decir que una prueba elimina el error. No existe esa prueba. Lo que sí hace es que usted llegue a la entrevista sabiendo qué preguntar y compare a todos con la misma regla.
+
+Si evita una sola de esas cinco salidas, ya tiene con qué comparar lo que cuesta un plan.
+
+Saque su número este fin de semana. Si quiere verlo con un puesto de su empresa, escriba DEMO.</div></details><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🧮 Una cuenta que casi ninguna empresa hace.
+
+Con un salario de ₡500.000, cada salida cuesta entre ₡750.000 y ₡1.500.000: volver a publicar, entrevistar, inducir y cubrir el trabajo mientras tanto. Si este año se fueron cinco personas, hablamos de ₡3.750.000 a ₡7.500.000.
+
+✅ Ninguna prueba elimina el error. Evaluar antes hace que usted sepa qué preguntar y compare a todos con la misma regla. Haga la cuenta con sus números: evitar una sola salida ya cambia el resultado.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Rotación #CostoLaboral #Psicoweb #CostaRica</div><p class="fu">Fuente: Costo por salida: la cifra ya validada en la cuenta (1,5 a 3 salarios); la multiplicación por cinco es el ejemplo.</p></article></section><section class="sem"><h2>Semana del 7 de diciembre</h2><article class="pz" id="d7"><header><div class="fecha">Lunes 7 de diciembre</div><span class="est listo">Listo para publicar</span></header><div class="linea">Caso real · análisis</div><h3>Se van antes de los tres meses</h3><div class="tira"><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/07-1.jpg" alt="Lámina 1"><span>1</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/07-2.jpg" alt="Lámina 2"><span>2</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/07-3.jpg" alt="Lámina 3"><span>3</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/07-4.jpg" alt="Lámina 4"><span>4</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/07-5.jpg" alt="Lámina 5"><span>5</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/07-6.jpg" alt="Lámina 6"><span>6</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/07-7.jpg" alt="Lámina 7"><span>7</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/07-8.jpg" alt="Lámina 8"><span>8</span></a></div><div class="acc"><a class="bt" href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-07-carrusel.zip">⬇ Descargar las 8 láminas (ZIP)</a></div><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">📉 Doce de treinta empresas industriales con salidas de jóvenes dijeron lo mismo: la mayoría se va en los primeros tres meses. Y veinticuatro de las treinta tienen que volver a invertir en inducción.
+
+Las empresas señalan el salario. Los jóvenes mencionan también el clima, la jefatura, el reconocimiento y el crecimiento.
+
+🔎 El análisis: cuando alguien se va en noventa días, muchas veces la señal ya estaba el día de la entrevista. Un estudio psicométrico ayuda a comparar a la persona con el puesto real, a saber qué la motiva y a orientar a la jefatura desde el primer día. No evita todas las salidas; ayuda con las que se podían ver venir.
+
+¿Cuántas de las salidas de este año en su empresa no llegaron a los tres meses?
+
+Fuente: CICR y Fundación Konrad Adenauer, en El Financiero (27-nov-2026). Estudio exploratorio.
+
+#Rotación #TalentoJoven #Psicometría #CostaRica</div><p class="fu">Fuente: El Financiero, 27-nov-2026 · estudio de la CICR y la Fundación Konrad Adenauer. El propio estudio aclara que es exploratorio, no estadísticamente representativo: por eso se dice «doce de treinta» y no un porcentaje del país.</p></article><article class="pz" id="d8"><header><div class="fecha">Martes 8 de diciembre</div><span class="est listo">Listo para publicar</span></header><div class="linea">Antes de contratar</div><h3>Lo que el currículum no le va a decir</h3><div class="tira"><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/08-1.jpg" alt="Lámina 1"><span>1</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/08-2.jpg" alt="Lámina 2"><span>2</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/08-3.jpg" alt="Lámina 3"><span>3</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/08-4.jpg" alt="Lámina 4"><span>4</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/08-5.jpg" alt="Lámina 5"><span>5</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/08-6.jpg" alt="Lámina 6"><span>6</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/08-7.jpg" alt="Lámina 7"><span>7</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/08-8.jpg" alt="Lámina 8"><span>8</span></a></div><div class="acc"><a class="bt" href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-08-carrusel.zip">⬇ Descargar las 8 láminas (ZIP)</a></div><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">📄 El currículum es un resumen escrito por la persona que quiere el puesto. Sirve, pero hay cinco cosas que no le va a decir: cómo reacciona cuando le corrigen, qué hace cuando nadie lo ve, a qué ritmo trabaja mejor, qué lo motiva y si sabe dirigir gente.
+
+✅ Cada una se puede explorar antes de contratar, con la herramienta correcta y una entrevista con guía. En Psicoweb tenemos psicometría, LPC, TPS, CONOCIWEB y muchas más.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Reclutamiento #Psicometría #Psicoweb #CostaRica</div></article><article class="pz" id="d9"><header><div class="fecha">Miércoles 9 de diciembre</div><span class="est voz">Pedir voz en off</span></header><div class="linea">Liderazgo que ejecuta · Voz en off</div><h3>Cuatro semanas para todos</h3><details><summary>Guion del video</summary><div class="guion">Estados Unidos, dos mil nueve. Plena crisis. A Barry-Wehmiller, un fabricante de maquinaria, los clientes le empezaron a congelar pedidos.
+
+Lo lógico era despedir gente. Su director, Bob Chapman, propuso otra cosa: que todos cedieran un poco para que nadie perdiera el trabajo.
+
+Todos tomarían, en promedio, cuatro semanas sin salario. Se suspendieron los bonos de los ejecutivos. Y él se bajó su propio sueldo: de unos ochocientos setenta y cinco mil dólares a diez mil quinientos.
+
+El plan se puso en marcha en diez días, en toda la compañía.
+
+Según contó después el mismo Chapman, ahorraron casi veinte millones de dólares y protegieron los empleos. También reconoció que no todo fue perfecto y que hubo personas que lo resintieron.
+
+Pero fíjese en esto. Una decisión así de difícil, en diez días, solo se ejecuta si la gente le cree a quien la pide.
+
+La credibilidad no se improvisa en la crisis. Se construye antes, con jefaturas que saben comunicar, sostener una conversación difícil y dar el ejemplo.
+
+Eso se puede evaluar y se puede entrenar. Con Psicoweb se mide; con las asesorías de Rebe Bustamante se trabaja.
+
+Escriba DEMO.</div></details><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🤝 2009, plena crisis. A Barry-Wehmiller le congelan pedidos. Su director, Bob Chapman, propone que todos cedan un poco para que nadie pierda el trabajo: en promedio cuatro semanas sin salario, sin bonos para ejecutivos, y él se baja el sueldo de unos US$875.000 a US$10.500.
+
+En diez días estaba andando. Según el propio Chapman, ahorraron casi US$20 millones y protegieron los empleos. También reconoció que no todo fue perfecto.
+
+✅ Una decisión así solo se ejecuta si la gente le cree a quien la pide. Esa credibilidad se construye antes, con jefaturas que se evalúan y se entrenan. Psicoweb mide; las asesorías de Rebe Bustamante lo trabajan.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Liderazgo #Equipos #Psicoweb #CostaRica</div><p class="fu">Fuente: IndustryWeek, 19-nov-2025: extracto del libro de Bob Chapman y Raj Sisodia. Las cifras son las que cuenta el propio Chapman. Que hubo resentimiento lo escribió él en Chief Executive.</p></article><article class="pz" id="d11"><header><div class="fecha">Viernes 11 de diciembre</div><span class="est grabar">Por grabar</span></header><div class="linea">Rebe a cámara · análisis · A cámara</div><h3>No era mala persona. Era el puesto</h3><details><summary>Guion del video</summary><div class="guion">Le pongo un ejemplo, y dígame si le suena.
+
+Una empresa tiene a un muchacho en ventas. Puntual, ordenado, honesto. Y no vende. Lleva seis meses por debajo de la meta.
+
+La decisión parece obvia: liquidarlo y contratar a otro.
+
+Pero antes hagamos el análisis. Se le aplica una evaluación de perfil y resulta que es metódico, detallista, le cuesta el contacto con desconocidos y es muy fuerte en seguimiento y control.
+
+Y resulta que en esa misma empresa llevan dos meses buscando a alguien para control de inventario.
+
+Entonces hay dos caminos. El primero: pagar una liquidación, abrir dos procesos, dos inducciones y perder a alguien que ya conoce la empresa. El segundo: moverlo, con su acuerdo, y abrir un solo proceso.
+
+Es la misma persona. Lo que cambió fue la información.
+
+Por eso yo digo que evaluar no es solo para contratar. Es para saber qué tiene adentro antes de salir a buscar afuera.
+
+¿Usted tiene a alguien bueno en el puesto equivocado? Si quiere verlo con un puesto de su empresa, escriba DEMO.</div></details><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🔄 Puntual, ordenado, honesto… y no vende. ¿Lo despide?
+
+En este ejemplo, la evaluación muestra a una persona metódica, detallista y muy fuerte en control. Y en la misma empresa llevan dos meses buscando a alguien para inventario.
+
+Un camino paga liquidación, dos procesos y dos inducciones. El otro lo mueve, con su acuerdo, y abre un solo proceso.
+
+✅ Evaluar no es solo para contratar: es para saber qué tiene adentro antes de salir a buscar afuera.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#GestiónDelTalento #Psicometría #Psicoweb #CostaRica</div><p class="fu">Fuente: Caso hipotético (se rotula así en pantalla). Sin cifras: dependen de cada empresa.</p></article></section><section class="sem"><h2>Semana del 14 de diciembre</h2><article class="pz" id="d14"><header><div class="fecha">Lunes 14 de diciembre</div><span class="est listo">Listo para publicar</span></header><div class="linea">Caso real · análisis</div><h3>Cuatro entrevistas y era otra persona</h3><div class="tira"><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/14-1.jpg" alt="Lámina 1"><span>1</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/14-2.jpg" alt="Lámina 2"><span>2</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/14-3.jpg" alt="Lámina 3"><span>3</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/14-4.jpg" alt="Lámina 4"><span>4</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/14-5.jpg" alt="Lámina 5"><span>5</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/14-6.jpg" alt="Lámina 6"><span>6</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/14-7.jpg" alt="Lámina 7"><span>7</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/14-8.jpg" alt="Lámina 8"><span>8</span></a></div><div class="acc"><a class="bt" href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-14-carrusel.zip">⬇ Descargar las 8 láminas (ZIP)</a></div><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🎭 Cuatro entrevistas en días distintos. Revisión de antecedentes limpia. Y no era quien decía ser.
+
+Le pasó en 2024 a KnowBe4, una empresa de ciberseguridad de Estados Unidos: la persona usaba una identidad robada, en una operación vinculada a Corea del Norte. La detectaron unos 25 minutos después de la primera alerta y no perdieron datos. La propia empresa lo hizo público para que otras aprendieran.
+
+🔎 El análisis: una prueba psicométrica no verifica identidades, y hay que decirlo. Lo que el caso enseña es que repetir la entrevista no suma información nueva. Un proceso serio cruza capas distintas: identidad, conocimientos, competencias e integridad.
+
+¿Cuántas capas tiene su proceso?
+
+Fuente: KnowBe4, reporte del incidente (23-jul-2024, actualizado).
+
+#Selección #Seguridad #Psicometría #RecursosHumanos</div><p class="fu">Fuente: KnowBe4, «How a North Korean Fake IT Worker Tried to Infiltrate Us», 23-jul-2024 (actualizado 19-oct-2024).</p></article><article class="pz" id="d15"><header><div class="fecha">Martes 15 de diciembre</div><span class="est listo">Listo para publicar</span></header><div class="linea">Antes de contratar</div><h3>Lo que no debe pesar al escoger a alguien</h3><div class="tira"><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/15-1.jpg" alt="Lámina 1"><span>1</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/15-2.jpg" alt="Lámina 2"><span>2</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/15-3.jpg" alt="Lámina 3"><span>3</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/15-4.jpg" alt="Lámina 4"><span>4</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/15-5.jpg" alt="Lámina 5"><span>5</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/15-6.jpg" alt="Lámina 6"><span>6</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/15-7.jpg" alt="Lámina 7"><span>7</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/15-8.jpg" alt="Lámina 8"><span>8</span></a></div><div class="acc"><a class="bt" href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-15-carrusel.zip">⬇ Descargar las 8 láminas (ZIP)</a></div><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">⚖️ Antes de su próxima entrevista, revise la guía de preguntas.
+
+El Código de Trabajo de Costa Rica prohíbe discriminar por edad, sexo, religión, estado civil, opinión política, discapacidad y otros motivos (art. 404), y prohíbe expresamente discriminar por edad al seleccionar (art. 407).
+
+Hay preguntas que se hacen por costumbre y no dicen nada del puesto.
+
+✅ Una regla sencilla: si la respuesta no predice cómo hará el trabajo, no se pregunta. Evaluar a todos con las mismas pruebas y la misma escala es más justo y deja respaldo de por qué se escogió.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+Contenido informativo; para su caso, consulte a su asesoría legal.
+
+#Reclutamiento #CódigoDeTrabajo #Psicoweb #CostaRica</div><p class="fu">Fuente: Código de Trabajo, arts. 404, 407 y 408 (texto leído en la edición del TSE, reforma Ley 9343).</p></article><article class="pz" id="d16"><header><div class="fecha">Miércoles 16 de diciembre</div><span class="est voz">Pedir voz en off</span></header><div class="linea">Liderazgo que ejecuta · Voz en off</div><h3>El jefe que empezó por los accidentes</h3><details><summary>Guion del video</summary><div class="guion">Mil novecientos ochenta y siete. Paul O&#x27;Neill llega a dirigir Alcoa, un gigante del aluminio. Y pone como prioridad algo que pocos esperaban: que nadie se lastime trabajando.
+
+Parece un tema de planta. Era un tema de ejecución.
+
+Porque para que un accidente no se repita, la información tiene que subir rápido, alguien tiene que hacerse responsable y la solución tiene que llegar a todas las plantas. Si una empresa aprende a hacer eso con la seguridad, lo puede hacer con todo.
+
+La tasa de días perdidos por accidentes bajó de uno coma ochenta y seis a cero coma veintitrés por cada cien trabajadores. Y las ganancias pasaron de doscientos millones a casi mil quinientos millones de dólares.
+
+No fue magia ni fue una sola causa. Fue un líder con una prioridad clara, repetida todos los días, y un sistema para cumplirla.
+
+¿Su empresa tiene una prioridad que todos sepan decir de memoria?
+
+Enfocar, dar seguimiento y pedir cuentas sin maltratar son competencias. Se evalúan con LPC, se entrenan con las asesorías de Rebe Bustamante y se vuelven a medir.
+
+Escriba DEMO.</div></details><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🦺 En 1987 Paul O&#x27;Neill llegó a dirigir Alcoa y puso como prioridad que nadie se lastimara trabajando.
+
+Para lograrlo, la información tenía que subir rápido, alguien debía hacerse responsable y la solución tenía que llegar a todas las plantas. Eso es ejecución.
+
+La tasa de días perdidos por accidentes bajó de 1,86 a 0,23 por cada 100 trabajadores y las ganancias pasaron de US$200 millones a cerca de US$1.500 millones. No hubo una sola causa: hubo una prioridad clara y un sistema para cumplirla.
+
+✅ Enfocar, dar seguimiento y pedir cuentas sin maltratar son competencias. Se evalúan con LPC, se entrenan con las asesorías de Rebe Bustamante y se vuelven a medir.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Liderazgo #Ejecución #Psicoweb #CostaRica</div><p class="fu">Fuente: EHS Today, 3-oct-2013 (1,86 → 0,23) · IndustryWeek, 17-dic-2012 (US$200 M → US$1.480 M). Otras fuentes dan un valor final algo distinto para la tasa.</p></article><article class="pz" id="d18"><header><div class="fecha">Viernes 18 de diciembre</div><span class="est grabar">Por grabar</span></header><div class="linea">Rebe a cámara · análisis · A cámara</div><h3>Doce meses sin darse cuenta</h3><details><summary>Guion del video</summary><div class="guion">Doce meses. Eso es lo que dura, en un caso típico, un fraude interno antes de que la empresa se dé cuenta.
+
+El dato es del reporte de dos mil veintiséis de la asociación internacional de examinadores de fraude. Estudiaron dos mil cuatrocientos dos casos en ciento cuarenta y tres países.
+
+Y estiman que una organización pierde cerca del cinco por ciento de sus ingresos al año por esta causa.
+
+Haga la cuenta con la suya. No con la de una multinacional: con la suya.
+
+Ahora, lo que más me interesa como especialista en talento humano. En el ochenta y cuatro por ciento de los casos había al menos una señal de alerta en el comportamiento. Vivir por encima de sus posibilidades, por ejemplo, o dificultades económicas.
+
+Ojo con esto: una señal no es una culpa. Nadie es deshonesto por tener deudas. Por eso no se decide con chismes, se decide con método.
+
+Tres cosas. Evalúe integridad antes de entregar caja, inventario o claves. Revise los controles, que nadie haga todo el proceso solo. Y abra un canal para avisar: el cuarenta y tres por ciento de los casos se descubrió porque alguien habló.
+
+En Psicoweb, la herramienta de honestidad y ética es TPS. No acusa a nadie: le ayuda a usted a decidir con más información.
+
+Si quiere verlo con un puesto de su empresa, escriba DEMO.</div></details><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🔍 Un fraude interno típico dura 12 meses antes de descubrirse, y los especialistas estiman que las organizaciones pierden cerca del 5 % de sus ingresos al año por esta causa.
+
+En el 84 % de los casos hubo al menos una señal de alerta en el comportamiento. Una señal no es una culpa: por eso no se decide con chismes, sino con método.
+
+✅ Tres cosas: evalúe integridad antes de entregar caja, inventario o claves; revise que nadie haga todo el proceso solo, y abra un canal para avisar (el 43 % de los casos se descubrió así). TPS, la herramienta de honestidad y ética de Psicoweb, le da más información para decidir.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+Fuente: ACFE, Occupational Fraud 2026.
+
+#Integridad #Prevención #Psicoweb #CostaRica</div><p class="fu">Fuente: ACFE, «Occupational Fraud 2026: A Report to the Nations», comunicado del 12-may-2026 · PBMares (detalle de señales).</p></article></section><section class="sem"><h2>Semana del 21 de diciembre</h2><article class="pz" id="d21"><header><div class="fecha">Lunes 21 de diciembre</div><span class="est listo">Listo para publicar</span></header><div class="linea">Caso real · análisis</div><h3>Hay vacantes. Lo que falta es otra cosa</h3><div class="tira"><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/21-1.jpg" alt="Lámina 1"><span>1</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/21-2.jpg" alt="Lámina 2"><span>2</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/21-3.jpg" alt="Lámina 3"><span>3</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/21-4.jpg" alt="Lámina 4"><span>4</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/21-5.jpg" alt="Lámina 5"><span>5</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/21-6.jpg" alt="Lámina 6"><span>6</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/21-7.jpg" alt="Lámina 7"><span>7</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/21-8.jpg" alt="Lámina 8"><span>8</span></a></div><div class="acc"><a class="bt" href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-21-carrusel.zip">⬇ Descargar las 8 láminas (ZIP)</a></div><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🧩 El 68 % de las empresas en Costa Rica dice que le cuesta encontrar el talento que necesita.
+
+Y entre las habilidades humanas más valoradas y más escasas están el profesionalismo y la ética de trabajo, la comunicación y el trabajo en equipo, y la adaptabilidad.
+
+🔎 El análisis: ninguna sale en un título y ninguna se comprueba preguntando «¿trabaja bien en equipo?». Son comportamientos, y se pueden explorar con pruebas psicométricas y preguntas sobre hechos. Un buen estudio ayuda a separar lo que usted puede enseñar de lo que la persona tiene que traer. Con eso claro, a veces hay más candidatos de los que parecía.
+
+¿Qué está descartando que podría enseñar?
+
+Fuente: ManpowerGroup, Encuesta de Escasez de Talento 2026, en Infobae (marzo de 2026).
+
+#Talento #Psicometría #RecursosHumanos #CostaRica</div><p class="fu">Fuente: Infobae, 10-mar-2026 · Encuesta de Escasez de Talento 2026 de ManpowerGroup.</p></article><article class="pz" id="d22"><header><div class="fecha">Martes 22 de diciembre</div><span class="est listo">Listo para publicar</span></header><div class="linea">Antes de contratar</div><h3>Si va a contratar en enero, esto se hace en diciembre</h3><div class="tira"><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/22-1.jpg" alt="Lámina 1"><span>1</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/22-2.jpg" alt="Lámina 2"><span>2</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/22-3.jpg" alt="Lámina 3"><span>3</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/22-4.jpg" alt="Lámina 4"><span>4</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/22-5.jpg" alt="Lámina 5"><span>5</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/22-6.jpg" alt="Lámina 6"><span>6</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/22-7.jpg" alt="Lámina 7"><span>7</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/22-8.jpg" alt="Lámina 8"><span>8</span></a></div><div class="acc"><a class="bt" href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-22-carrusel.zip">⬇ Descargar las 8 láminas (ZIP)</a></div><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🗓️ Las contrataciones de enero se deciden con prisa porque en diciembre nadie las preparó.
+
+Seis cosas que se pueden dejar listas antes de salir a vacaciones: quién se fue y por qué, qué hace falta de verdad, el perfil actualizado, quién puede crecer adentro, la guía de entrevista y las pruebas.
+
+✅ En enero todos corren. Quien llega con esto resuelto escoge; quien no, llena el hueco.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Contratación #PlanificaciónRH #Psicoweb #CostaRica</div></article><article class="pz" id="d23"><header><div class="fecha">Miércoles 23 de diciembre</div><span class="est voz">Pedir voz en off</span></header><div class="linea">Liderazgo que ejecuta · Voz en off</div><h3>¿Los buenos jefes nacen o se hacen?</h3><details><summary>Guion del video</summary><div class="guion">¿Un buen jefe nace o se hace?
+
+Google se hizo esa pregunta en serio. Tenía ingenieros que dudaban de que las jefaturas sirvieran para algo. Y en lugar de discutirlo, lo midió.
+
+Comparó a las jefaturas mejor y peor calificadas, revisó encuestas, entrevistas y evaluaciones. Y encontró ocho comportamientos que compartían las mejores.
+
+Nada del otro mundo. Ser buen guía. No estar encima de cada detalle. Interesarse por la persona. Comunicar bien. Ayudar a crecer.
+
+Lo interesante es lo que hizo después. No colgó la lista en una pared: le dio a cada jefatura su resultado, le recomendó qué trabajar y abrió talleres para quienes empezaban.
+
+Entre dos mil diez y dos mil doce, la calificación de las jefaturas pasó de ochenta y tres a ochenta y ocho por ciento. Y quienes más mejoraron fueron los que estaban más abajo.
+
+Los que peor calificación tenían fueron los que más crecieron. Porque alguien les mostró, con datos, qué cambiar.
+
+Ese es el orden: medir, mostrar, entrenar y volver a medir. Con Psicoweb se mide, y con las asesorías de Rebe Bustamante se entrena, aquí en Costa Rica.
+
+Escriba DEMO.</div></details><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">📊 ¿Los buenos jefes nacen o se hacen? Google lo midió.
+
+Encontró ocho comportamientos que compartían sus mejores jefaturas. Después le dio a cada una su resultado, le recomendó qué trabajar y abrió talleres.
+
+Entre 2010 y 2012 la calificación de las jefaturas pasó de 83 % a 88 %. Y quienes más mejoraron fueron los que tenían la calificación más baja.
+
+✅ El orden importa: medir, mostrar, entrenar y volver a medir. Psicoweb mide; las asesorías de Rebe Bustamante entrenan.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Liderazgo #Formación #Psicoweb #CostaRica</div><p class="fu">Fuente: Harvard Business Review, «How Google Sold Its Engineers on Management» (dic-2013), texto leído completo en PDF.</p></article><article class="pz" id="d25"><header><div class="fecha">Viernes 25 de diciembre</div><span class="est diseno">Imagen por diseñar</span></header><div class="linea">Feliz Navidad</div><h3>Feliz Navidad</h3><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🎄 Detrás de cada puesto hay una persona. Y detrás de cada persona, una mesa con su familia.
+
+Gracias a las empresas que este año confiaron en nosotros para conocer mejor a su gente.
+
+Feliz Navidad, de parte de Rebe Bustamante y todo el equipo de Psicoweb Costa Rica.
+
+#FelizNavidad #Psicoweb #CostaRica</div></article></section><section class="sem"><h2>Semana del 28 de diciembre</h2><article class="pz" id="d28"><header><div class="fecha">Lunes 28 de diciembre</div><span class="est listo">Listo para publicar</span></header><div class="linea">Caso real · análisis</div><h3>No rompieron el sistema. Compraron a quien tenía la llave</h3><div class="tira"><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/28-1.jpg" alt="Lámina 1"><span>1</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/28-2.jpg" alt="Lámina 2"><span>2</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/28-3.jpg" alt="Lámina 3"><span>3</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/28-4.jpg" alt="Lámina 4"><span>4</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/28-5.jpg" alt="Lámina 5"><span>5</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/28-6.jpg" alt="Lámina 6"><span>6</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/28-7.jpg" alt="Lámina 7"><span>7</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/28-8.jpg" alt="Lámina 8"><span>8</span></a></div><div class="acc"><a class="bt" href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-28-carrusel.zip">⬇ Descargar las 8 láminas (ZIP)</a></div><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">🔑 No rompieron el sistema. Sobornaron a quien tenía la llave.
+
+En mayo de 2025 Coinbase informó del robo de datos de más de 69.000 clientes. Según la empresa, sobornaron a personal de atención al cliente contratado por medio de terceros. El costo estimado por la compañía: entre US$180 y US$400 millones. Hay procesos judiciales en curso.
+
+🔎 El análisis: esos puestos no parecían críticos, pero tenían acceso. El riesgo no depende del cargo, depende de a qué puede llegar la persona. Ninguna prueba garantiza que alguien no acepte un soborno; un estudio de integridad ayuda a decidir a quién se le da acceso, cuánto y con cuáles controles.
+
+Haga la lista: ¿quién tiene acceso a algo delicado en su empresa y cuándo se le evaluó por última vez?
+
+Fuente: Fortune (29-may-2025) y declaraciones de la empresa.
+
+#Integridad #Seguridad #Psicometría #RecursosHumanos</div><p class="fu">Fuente: Fortune, 29-may-2025 · estimación de costo de la propia Coinbase. El soborno es lo que informó la empresa; hay demandas sin resolver: por eso «según la empresa».</p></article><article class="pz" id="d29"><header><div class="fecha">Martes 29 de diciembre</div><span class="est listo">Listo para publicar</span></header><div class="linea">Antes de contratar</div><h3>Los primeros 90 días también se contratan</h3><div class="tira"><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-1.jpg" alt="Lámina 1"><span>1</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-2.jpg" alt="Lámina 2"><span>2</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-3.jpg" alt="Lámina 3"><span>3</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-4.jpg" alt="Lámina 4"><span>4</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-5.jpg" alt="Lámina 5"><span>5</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-6.jpg" alt="Lámina 6"><span>6</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-7.jpg" alt="Lámina 7"><span>7</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-8.jpg" alt="Lámina 8"><span>8</span></a><a href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-9.jpg" target="_blank" rel="noopener"><img loading="lazy" src="v/29-9.jpg" alt="Lámina 9"><span>9</span></a></div><div class="acc"><a class="bt" href="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-diciembre-2026/psw-dic-29-carrusel.zip">⬇ Descargar las 9 láminas (ZIP)</a></div><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">⏳ El 26 % de los trabajadores que rotan en Costa Rica se va en los primeros tres meses (PwC, SEIS, 437 empresas).
+
+Contratar bien y recibir mal es botar la mitad del trabajo.
+
+✅ En el carrusel, un plan sencillo de 90 días: antes del día 1, primer día, primera semana, 30, 60 y 90. Y un detalle: el informe de evaluación no se archiva, se usa. Le dice a la jefatura cómo acompañar a esa persona.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Inducción #Rotación #Psicoweb #CostaRica</div><p class="fu">Fuente: PwC Costa Rica, SEIS (437 empresas), en El Financiero, 10-jun-2026.</p></article><article class="pz" id="d30"><header><div class="fecha">Miércoles 30 de diciembre</div><span class="est voz">Pedir voz en off</span></header><div class="linea">Liderazgo que ejecuta · Voz en off</div><h3>Su plan de liderazgo para 2027 cabe en una hoja</h3><details><summary>Guion del video</summary><div class="guion">Este mes le conté cuatro historias. Un jefe que aplaudió una mala noticia. Uno que pidió un sacrificio y empezó por él. Uno que escogió una sola prioridad. Y una empresa que descubrió que las jefaturas sí se entrenan.
+
+Todas tienen algo en común: la estrategia se cumplió porque hubo alguien que supo llevarla a la gente.
+
+Así que, antes de cerrar el año, tome una hoja. Cinco renglones.
+
+Uno. Los nombres de quienes dirigen gente en su empresa.
+
+Dos. Al lado de cada nombre, qué equipo se le está desgastando.
+
+Tres. Qué competencia le falta: escuchar, dar seguimiento, decidir, comunicar.
+
+Cuatro. Cómo la va a medir. No «creo que mejoró»: con qué dato.
+
+Cinco. Quién lo va a acompañar y en qué fecha se revisa.
+
+Si llenó los cinco, ya tiene un plan de liderazgo. Si se quedó en el tres, no se preocupe: ahí es donde entramos nosotros.
+
+Psicoweb evalúa. Rebe Bustamante y su equipo entrenan. Y en seis meses volvemos a medir.
+
+Escriba DEMO y arrancamos enero con esa hoja.</div></details><div class="tx-cab"><b>Texto de la publicación</b><button class="cp" type="button">Copiar texto</button></div><div class="tx">📝 Su plan de liderazgo para 2027 cabe en una hoja, con cinco renglones:
+
+1️⃣ Quiénes dirigen gente en su empresa
+2️⃣ Qué equipo se está desgastando
+3️⃣ Qué competencia hace falta
+4️⃣ Con qué dato la va a medir
+5️⃣ Quién acompaña y cuándo se revisa
+
+✅ Si se quedó en el tres, ahí entramos nosotros: Psicoweb evalúa, Rebe Bustamante y su equipo entrenan, y después se vuelve a medir.
+
+📲 Escriba DEMO en los comentarios o al WhatsApp 8751-7643.
+
+#Liderazgo #Plan2027 #Psicoweb #CostaRica</div><p class="fu">Fuente: Resumen de las cuatro historias de los miércoles anteriores.</p></article></section>
+<h2 id="grabar">Para grabar o pedir en voz en off</h2>
+<div class="cifras"><div><b>15</b><span>videos desde el 9</span></div><div><b>7</b><span>a cámara</span></div><div><b>8</b><span>voz en off</span></div><div><b>3</b><span>antes del 9 (sin Gerson)</span></div></div>
+<p class="nota"><b>Desde la semana del 9</b> se graba con Gerson en el país. Lo que es <b>voz en off</b> puede grabarlo Rebe solo en audio, o hacerse con la narradora de Psicoweb si ella no puede. Las lecturas del libro (Rebe y GTI) las lee ella.</p>
+<div class="tw"><table><thead><tr><th>Día</th><th>Cuenta</th><th>Pieza</th><th>Cómo</th><th>Duración</th></tr></thead><tbody><tr><td class="nw"><b>Miércoles 9</b></td><td><span class="cu psw">Psicoweb</span></td><td><b>Cuatro semanas para todos</b><details><summary>Ver guion</summary><div class="guion">Estados Unidos, dos mil nueve. Plena crisis. A Barry-Wehmiller, un fabricante de maquinaria, los clientes le empezaron a congelar pedidos.
+
+Lo lógico era despedir gente. Su director, Bob Chapman, propuso otra cosa: que todos cedieran un poco para que nadie perdiera el trabajo.
+
+Todos tomarían, en promedio, cuatro semanas sin salario. Se suspendieron los bonos de los ejecutivos. Y él se bajó su propio sueldo: de unos ochocientos setenta y cinco mil dólares a diez mil quinientos.
+
+El plan se puso en marcha en diez días, en toda la compañía.
+
+Según contó después el mismo Chapman, ahorraron casi veinte millones de dólares y protegieron los empleos. También reconoció que no todo fue perfecto y que hubo personas que lo resintieron.
+
+Pero fíjese en esto. Una decisión así de difícil, en diez días, solo se ejecuta si la gente le cree a quien la pide.
+
+La credibilidad no se improvisa en la crisis. Se construye antes, con jefaturas que saben comunicar, sostener una conversación difícil y dar el ejemplo.
+
+Eso se puede evaluar y se puede entrenar. Con Psicoweb se mide; con las asesorías de Rebe Bustamante se trabaja.
+
+Escriba DEMO.</div></details></td><td><span class="como voz">Voz en off</span></td><td class="nw">70–80 s</td></tr><tr><td class="nw"><b>Miércoles 9</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Una persona no es un recurso</b><details><summary>Ver guion</summary><div class="guion">Yo venía de una historia donde muchas veces había sentido el peso de ser nombrada desde afuera, de ser interpretada por mis reacciones y no por todo lo que cargaba por dentro. Quizá por eso, al entrar en contacto con el mundo del talento humano, algo en mí se encendió. No podía mirar a las personas como expedientes. Había aprendido en mi propia piel lo peligroso que es que alguien te reduzca a una etiqueta. En esa oficina empezó a formarse la convicción que más adelante se convertiría en la columna de mi trabajo: una persona no es un recurso, es un universo.</div></details></td><td><span class="como lee">Voz en off · Rebe lee su libro</span></td><td class="nw">45–75 s</td></tr><tr><td class="nw"><b>Viernes 11</b></td><td><span class="cu psw">Psicoweb</span></td><td><b>No era mala persona. Era el puesto</b><details><summary>Ver guion</summary><div class="guion">Le pongo un ejemplo, y dígame si le suena.
+
+Una empresa tiene a un muchacho en ventas. Puntual, ordenado, honesto. Y no vende. Lleva seis meses por debajo de la meta.
+
+La decisión parece obvia: liquidarlo y contratar a otro.
+
+Pero antes hagamos el análisis. Se le aplica una evaluación de perfil y resulta que es metódico, detallista, le cuesta el contacto con desconocidos y es muy fuerte en seguimiento y control.
+
+Y resulta que en esa misma empresa llevan dos meses buscando a alguien para control de inventario.
+
+Entonces hay dos caminos. El primero: pagar una liquidación, abrir dos procesos, dos inducciones y perder a alguien que ya conoce la empresa. El segundo: moverlo, con su acuerdo, y abrir un solo proceso.
+
+Es la misma persona. Lo que cambió fue la información.
+
+Por eso yo digo que evaluar no es solo para contratar. Es para saber qué tiene adentro antes de salir a buscar afuera.
+
+¿Usted tiene a alguien bueno en el puesto equivocado? Si quiere verlo con un puesto de su empresa, escriba DEMO.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">75–85 s</td></tr><tr><td class="nw"><b>Viernes 11</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Quitarse la venda</b><details><summary>Ver guion</summary><div class="guion">Hay vendas que uno no se puso. Se las pusieron.
+
+Se las puso una casa donde no se hablaba. Un jefe que humillaba. Una frase que le repitieron tanto que terminó creyéndola.
+
+Y con esa venda uno aprende a funcionar. Trabaja, dirige, sonríe. Hasta le va bien. Solo que no ve.
+
+No ve que interrumpe siempre a la misma persona. No ve que premia al que no le lleva la contraria. No ve que su equipo le avisa las malas noticias cuando ya no hay remedio.
+
+Somos buenas personas. Y también tenemos nuestras situaciones. Las dos cosas son ciertas al mismo tiempo.
+
+Lo que el libro quiere es eso: ayudarle a quitarse la venda sin destruirse. Con una historia real, la mía, y con un ejercicio al final de cada capítulo.
+
+Le dejo uno para esta semana. Busque a alguien de confianza en su equipo y pregúntele: ¿qué hago yo que se les hace difícil, y que nadie me ha dicho?
+
+Y después, lo más importante: no se defienda. Solo dé las gracias.
+
+El dieciséis de enero presento «Bendito Desierto». Le espero.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">75–85 s</td></tr><tr><td class="nw"><b>Lunes 14</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>¿Qué va a pasar esa noche?</b><details><summary>Ver guion</summary><div class="guion">Me han preguntado qué va a pasar el dieciséis de enero. Se lo cuento.
+
+Uno. La presentación oficial de «Bendito Desierto». Por qué lo escribí y qué quiero que le pase a usted cuando lo lea.
+
+Dos. Una cena de celebración. Porque hay procesos que merecen una mesa y gente querida alrededor.
+
+Tres. Voy a presentar nuevas soluciones que estoy abriendo en el mercado, para personas y para empresas. Esa noche las cuento por primera vez.
+
+Y cuatro, la parte que más me emociona: preguntas y respuestas. Mucha gente me sigue y no sabe exactamente qué hago. Ese día me lo puede preguntar de frente.
+
+Es el sábado dieciséis de enero, en Casa Protocolo, Barrio Amón. Son solo cincuenta espacios.
+
+Reserve el suyo por WhatsApp.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">50–60 s</td></tr><tr><td class="nw"><b>Miércoles 16</b></td><td><span class="cu psw">Psicoweb</span></td><td><b>El jefe que empezó por los accidentes</b><details><summary>Ver guion</summary><div class="guion">Mil novecientos ochenta y siete. Paul O&#x27;Neill llega a dirigir Alcoa, un gigante del aluminio. Y pone como prioridad algo que pocos esperaban: que nadie se lastime trabajando.
+
+Parece un tema de planta. Era un tema de ejecución.
+
+Porque para que un accidente no se repita, la información tiene que subir rápido, alguien tiene que hacerse responsable y la solución tiene que llegar a todas las plantas. Si una empresa aprende a hacer eso con la seguridad, lo puede hacer con todo.
+
+La tasa de días perdidos por accidentes bajó de uno coma ochenta y seis a cero coma veintitrés por cada cien trabajadores. Y las ganancias pasaron de doscientos millones a casi mil quinientos millones de dólares.
+
+No fue magia ni fue una sola causa. Fue un líder con una prioridad clara, repetida todos los días, y un sistema para cumplirla.
+
+¿Su empresa tiene una prioridad que todos sepan decir de memoria?
+
+Enfocar, dar seguimiento y pedir cuentas sin maltratar son competencias. Se evalúan con LPC, se entrenan con las asesorías de Rebe Bustamante y se vuelven a medir.
+
+Escriba DEMO.</div></details></td><td><span class="como voz">Voz en off</span></td><td class="nw">70–80 s</td></tr><tr><td class="nw"><b>Miércoles 16</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Las personas correctas</b><details><summary>Ver guion</summary><div class="guion">Hay personas que llegan a tu vida para convertirse en puente, no para mirarla desde la orilla. Muchas veces aparecen cuando tus alas todavía tiemblan y tu voz aún duda de lo que puede. Ven una semilla donde tú apenas ves un intento. Te sacan de lo cómodo y te prestan fe hasta que puedas sostener la tuya.
+
+Las personas correctas te dicen que puedes llegar lejos, y además te preguntan si estás creciendo por dentro al mismo ritmo que avanzas por fuera. Se fijan en tu intención, en tu paz, en cómo tratas a otros y en si todavía te dejas enseñar. Esa compañía incomoda, pero de la buena manera, porque no te deja usar el crecimiento como escondite.</div></details></td><td><span class="como lee">Voz en off · Rebe lee su libro</span></td><td class="nw">45–75 s</td></tr><tr><td class="nw"><b>Viernes 18</b></td><td><span class="cu psw">Psicoweb</span></td><td><b>Doce meses sin darse cuenta</b><details><summary>Ver guion</summary><div class="guion">Doce meses. Eso es lo que dura, en un caso típico, un fraude interno antes de que la empresa se dé cuenta.
+
+El dato es del reporte de dos mil veintiséis de la asociación internacional de examinadores de fraude. Estudiaron dos mil cuatrocientos dos casos en ciento cuarenta y tres países.
+
+Y estiman que una organización pierde cerca del cinco por ciento de sus ingresos al año por esta causa.
+
+Haga la cuenta con la suya. No con la de una multinacional: con la suya.
+
+Ahora, lo que más me interesa como especialista en talento humano. En el ochenta y cuatro por ciento de los casos había al menos una señal de alerta en el comportamiento. Vivir por encima de sus posibilidades, por ejemplo, o dificultades económicas.
+
+Ojo con esto: una señal no es una culpa. Nadie es deshonesto por tener deudas. Por eso no se decide con chismes, se decide con método.
+
+Tres cosas. Evalúe integridad antes de entregar caja, inventario o claves. Revise los controles, que nadie haga todo el proceso solo. Y abra un canal para avisar: el cuarenta y tres por ciento de los casos se descubrió porque alguien habló.
+
+En Psicoweb, la herramienta de honestidad y ética es TPS. No acusa a nadie: le ayuda a usted a decidir con más información.
+
+Si quiere verlo con un puesto de su empresa, escriba DEMO.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">75–85 s</td></tr><tr><td class="nw"><b>Viernes 18</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Mejores personas, mejores líderes</b><details><summary>Ver guion</summary><div class="guion">Este año me senté con muchas jefaturas. Y casi todas me pidieron lo mismo: una técnica.
+
+Cómo delegar. Cómo corregir. Cómo motivar.
+
+Y las técnicas sirven, yo las enseño. Pero hay algo que va antes. Porque usted puede aprender la mejor técnica del mundo para dar retroalimentación, y si por dentro está enojado con la vida, el equipo va a oír el enojo.
+
+Antes del cargo está la persona.
+
+Mejores personas hacen mejores líderes. Y no hablo de perfectas. Hablo de gente que sabe pedir perdón. Que reconoce cuando se equivocó. Que puede ver crecer a otro sin sentir que le quitan algo.
+
+Eso es lo que «Bendito Desierto» quiere provocar. Que usted cierre el libro y llegue distinto a su casa. Y el lunes, distinto a su trabajo.
+
+Antes de que termine el año, piense en una persona de su equipo a la que le debe unas gracias. O una disculpa.
+
+No espere a enero. Vaya hoy.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">70–80 s</td></tr><tr><td class="nw"><b>Lunes 21</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Regale una silla en esa mesa</b><details><summary>Ver guion</summary><div class="guion">¿Todavía no sabe qué regalar?
+
+Le propongo algo distinto. Regale una silla.
+
+El dieciséis de enero presento «Bendito Desierto» en una cena de celebración. Son solo cincuenta espacios, y cada reserva puede llevar un invitado.
+
+Piense en esa persona que este año la pasó difícil. O en esa jefa, en ese amigo, en esa hermana que siempre está para todos.
+
+Invítele. Van a escuchar una historia real, van a conocer las nuevas soluciones que voy a presentar y van a poder preguntar lo que quieran.
+
+Hay regalos que se guardan en una gaveta. Y hay noches que se quedan con uno.
+
+Reserve por WhatsApp. Yo les guardo el lugar.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">45–55 s</td></tr><tr><td class="nw"><b>Miércoles 23</b></td><td><span class="cu psw">Psicoweb</span></td><td><b>¿Los buenos jefes nacen o se hacen?</b><details><summary>Ver guion</summary><div class="guion">¿Un buen jefe nace o se hace?
+
+Google se hizo esa pregunta en serio. Tenía ingenieros que dudaban de que las jefaturas sirvieran para algo. Y en lugar de discutirlo, lo midió.
+
+Comparó a las jefaturas mejor y peor calificadas, revisó encuestas, entrevistas y evaluaciones. Y encontró ocho comportamientos que compartían las mejores.
+
+Nada del otro mundo. Ser buen guía. No estar encima de cada detalle. Interesarse por la persona. Comunicar bien. Ayudar a crecer.
+
+Lo interesante es lo que hizo después. No colgó la lista en una pared: le dio a cada jefatura su resultado, le recomendó qué trabajar y abrió talleres para quienes empezaban.
+
+Entre dos mil diez y dos mil doce, la calificación de las jefaturas pasó de ochenta y tres a ochenta y ocho por ciento. Y quienes más mejoraron fueron los que estaban más abajo.
+
+Los que peor calificación tenían fueron los que más crecieron. Porque alguien les mostró, con datos, qué cambiar.
+
+Ese es el orden: medir, mostrar, entrenar y volver a medir. Con Psicoweb se mide, y con las asesorías de Rebe Bustamante se entrena, aquí en Costa Rica.
+
+Escriba DEMO.</div></details></td><td><span class="como voz">Voz en off</span></td><td class="nw">70–80 s</td></tr><tr><td class="nw"><b>Miércoles 23</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Servir sin desaparecer</b><details><summary>Ver guion</summary><div class="guion">Para mí, una de las mayores virtudes humanas es servir desde una vida en paz con lo que le tocó. Servir es usar lo aprendido para abrir camino, no para sentirse superior. Es compartir luz sin olvidar las noches que nos formaron. Es cuidar porque alguien nos cuidó, levantar porque Dios nos levantó.
+
+No sobreviví a tanto para quedarme guardada en una esquina del alma. Lo recibido tenía que circular y la gracia tenía que tocar a otros. Ahí encontré otra clase de grandeza, la de servir sin desaparecer y liderar sin endurecerme, y hacer de mi vida un puente por donde otros también puedan recordar que no nacieron para vivir rotos, escondidos ni pequeños.</div></details></td><td><span class="como lee">Voz en off · Rebe lee su libro</span></td><td class="nw">45–75 s</td></tr><tr><td class="nw"><b>Lunes 28</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Empiece 2027 en esta mesa</b><details><summary>Ver guion</summary><div class="guion">Faltan tres semanas.
+
+El sábado dieciséis de enero vamos a presentar «Bendito Desierto». Y quiero contarle por qué me importa que sea en enero.
+
+Porque enero es cuando uno se promete cosas. Que va a cambiar, que va a soltar, que este año sí. Y en febrero ya se olvidó.
+
+Yo no quiero que usted salga de ahí con un propósito. Quiero que salga con una historia que le acompañe y con un camino para empezar.
+
+Cena de celebración, presentación oficial, las nuevas soluciones que voy a abrir este año y un espacio para conversar, de frente, de lo que usted necesite.
+
+Casa Protocolo, Barrio Amón. Solo cincuenta espacios.
+
+Que su primer plan de dos mil veintisiete sea con usted.
+
+Reserve por WhatsApp.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">50–60 s</td></tr><tr><td class="nw"><b>Miércoles 30</b></td><td><span class="cu psw">Psicoweb</span></td><td><b>Su plan de liderazgo para 2027 cabe en una hoja</b><details><summary>Ver guion</summary><div class="guion">Este mes le conté cuatro historias. Un jefe que aplaudió una mala noticia. Uno que pidió un sacrificio y empezó por él. Uno que escogió una sola prioridad. Y una empresa que descubrió que las jefaturas sí se entrenan.
+
+Todas tienen algo en común: la estrategia se cumplió porque hubo alguien que supo llevarla a la gente.
+
+Así que, antes de cerrar el año, tome una hoja. Cinco renglones.
+
+Uno. Los nombres de quienes dirigen gente en su empresa.
+
+Dos. Al lado de cada nombre, qué equipo se le está desgastando.
+
+Tres. Qué competencia le falta: escuchar, dar seguimiento, decidir, comunicar.
+
+Cuatro. Cómo la va a medir. No «creo que mejoró»: con qué dato.
+
+Cinco. Quién lo va a acompañar y en qué fecha se revisa.
+
+Si llenó los cinco, ya tiene un plan de liderazgo. Si se quedó en el tres, no se preocupe: ahí es donde entramos nosotros.
+
+Psicoweb evalúa. Rebe Bustamante y su equipo entrenan. Y en seis meses volvemos a medir.
+
+Escriba DEMO y arrancamos enero con esa hoja.</div></details></td><td><span class="como voz">Voz en off</span></td><td class="nw">65–75 s</td></tr><tr><td class="nw"><b>Miércoles 30</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>El liderazgo que nace del desierto</b><details><summary>Ver guion</summary><div class="guion">El liderazgo que nace del desierto no necesita gritar para ser firme, ni humillar para dirigir. Conoce la sed, y por eso no desprecia a quien todavía camina bajo el sol. Conoce el miedo, y por eso no usa el poder para aplastar. Como ha escuchado mucho silencio, sabe escuchar; como ha perdido, valora los abrazos. Y como fue restaurado, entiende que su influencia tiene que convertirse en vida para otros.</div></details></td><td><span class="como lee">Voz en off · Rebe lee su libro</span></td><td class="nw">45–75 s</td></tr></tbody></table></div>
+<h2>Antes del 9 (Gerson fuera del país)</h2>
+<p class="nota">Estas piezas caen antes de que Gerson vuelva. Hay que decidir: pedir la voz en off, o correrlas a la semana del 9.</p>
+<div class="tw"><table><thead><tr><th>Día</th><th>Cuenta</th><th>Pieza</th><th>Cómo</th><th>Duración</th></tr></thead><tbody><tr><td class="nw"><b>Viernes 4</b></td><td><span class="cu psw">Psicoweb</span></td><td><b>La cuenta que casi nadie hace</b><details><summary>Ver guion</summary><div class="guion">Le voy a hacer una cuenta que casi ninguna empresa hace.
+
+Una persona con un salario de quinientos mil colones. Entra, no funciona y se va a los tres meses.
+
+¿Cuánto costó? No son solo los salarios que ya le pagó. Es volver a publicar, volver a entrevistar, volver a inducir, y el trabajo que otros tuvieron que cubrir.
+
+Con ese salario, cada salida le cuesta entre setecientos cincuenta mil y un millón y medio de colones.
+
+Ahora multiplique. ¿Cuántas personas se le fueron este año? Si fueron cinco, hablamos de entre tres millones setecientos cincuenta mil y siete millones y medio.
+
+Entonces el análisis cambia. La pregunta ya no es cuánto cuesta evaluar. Es cuánto le está costando no hacerlo.
+
+Yo no le voy a decir que una prueba elimina el error. No existe esa prueba. Lo que sí hace es que usted llegue a la entrevista sabiendo qué preguntar y compare a todos con la misma regla.
+
+Si evita una sola de esas cinco salidas, ya tiene con qué comparar lo que cuesta un plan.
+
+Saque su número este fin de semana. Si quiere verlo con un puesto de su empresa, escriba DEMO.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">75–85 s</td></tr><tr><td class="nw"><b>Viernes 4</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Una persona sana es un líder sano</b><details><summary>Ver guion</summary><div class="guion">Le voy a decir algo que tardé años en entender.
+
+Nadie deja su historia en la puerta de la oficina. Entra con uno. Se sienta en la reunión. Contesta los correos.
+
+El que creció sintiendo que tenía que demostrar, hoy no sabe delegar. El que fue corregido a gritos, hoy corrige igual, o no corrige nunca por miedo a parecerse.
+
+Y no son malas personas. Son buenas personas con algo sin mirar.
+
+Por eso escribí «Bendito Desierto». No es un libro para aprender a mandar. Es para detenerse y preguntarse: ¿desde dónde estoy liderando? ¿Desde lo que sé, o desde lo que me dolió?
+
+Porque una persona sana es un líder sano. Y un líder sano cambia la mañana de todo un equipo.
+
+No le estoy pidiendo que resuelva su vida hoy. Le pido una sola cosa: la próxima vez que reaccione más fuerte de lo que la situación merecía, no se justifique. Pregúntese qué le tocaron.
+
+Ahí empieza.
+
+El dieciséis de enero presento este libro. Me encantaría verle ahí.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">75–85 s</td></tr><tr><td class="nw"><b>Lunes 7</b></td><td><span class="cu rb">Rebe y GTI</span></td><td><b>Son solo 50 espacios</b><details><summary>Ver guion</summary><div class="guion">Son cincuenta espacios. Nada más.
+
+El dieciséis de enero presento oficialmente mi libro, «Bendito Desierto». Y quise que fuera así, pequeño, para poder conversar con cada persona que llegue.
+
+Va a ser una cena de celebración, en Casa Protocolo, en Barrio Amón. Vamos a presentar el libro, y también las nuevas soluciones que estoy abriendo en el mercado.
+
+Y va a haber un espacio para que usted me pregunte lo que quiera. Qué hago, cómo trabajo, en qué le puedo ayudar a usted o a su empresa.
+
+Este libro me costó años. Hay partes que escribí llorando y partes que escribí dando gracias. Por eso no quería una presentación cualquiera. Quería una mesa.
+
+Si quiere estar, reserve su espacio. Son cincuenta.
+
+El WhatsApp está aquí abajo. Yo le espero.</div></details></td><td><span class="como camara">A cámara</span></td><td class="nw">55–65 s</td></tr></tbody></table></div>
+<footer>Hecho por UNONUEVECR para Psicoweb Costa Rica y Rebe Bustamante · actualizado el 2 de diciembre de 2026.</footer>
+</main>
+<script>
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.pz').querySelector('.tx');const ok=()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar texto',1800)};
+try{navigator.clipboard.writeText(t.innerText).then(ok,()=>{sel(t)})}catch(e){sel(t)}}));
+function sel(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+</script></body></html>
