@@ -75,7 +75,7 @@ footer{color:var(--suave);font-size:14px;text-align:center;margin-top:34px}
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="in"><img class="logo" src="../img/logo.png" alt="Leandro Jiménez"><h1>Programa Imparable 2027</h1><p class="sub">Su taller, sus masterclasses y sus tareas, para leer, estudiar y hacer suyo.</p><a class="otra" id="otra" href="../diciembre/">Ver el contenido de diciembre →</a><div class="prog"><span id="progT"></span><div class="bar"><div class="fill" id="progF"></div></div></div></div></header>
+<header class="top"><div class="in"><img class="logo" src="../img/logo.png" alt="Leandro Jiménez"><h1>Programa Imparable 2027</h1><p class="sub">Su taller, sus laboratorios y sus tareas, para leer, estudiar y hacer suyo.</p><a class="otra" id="otra" href="../diciembre/">Ver el contenido de diciembre →</a><div class="prog"><span id="progT"></span><div class="bar"><div class="fill" id="progF"></div></div></div></div></header>
 <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
 <div id="aviso" class="aviso" role="status">Cargando…</div>
 <main id="main"></main>
@@ -150,7 +150,7 @@ let TAB='';
 function pintarTabs(){$('#tabs').innerHTML=TABS.map(([k,t])=>`<button data-tab="${k}" aria-pressed="false">${t}</button>`).join('');}
 function irTab(k,quieto){TAB=k;[...$('#tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k));$('#main').innerHTML=pintar(k);if(window.speechSynthesis)speechSynthesis.cancel();if(!quieto)$('#tabs').scrollIntoView({block:'start'});}
 const AVISO='Lea cada punto, <b>apruébelo</b> o pida un cambio, y en <b>«Lo mío»</b> métale su historia: escribiendo o con el botón 🎙 <b>Hablar</b>. Todo se guarda solo.';
-const TABS=[['semana','Mi semana'],['como','Cómo funciona'],['taller','Taller 90 días'],['master','6 masterclasses'],['vienen','Talleres que vienen'],['ofertas','Lo que ofrecemos'],['pdf','PDF']];
+const TABS=[['semana','Mi semana'],['como','Cómo funciona'],['taller','Taller 90 días'],['master','Laboratorio de Imparables'],['vienen','Talleres que vienen'],['ofertas','Lo que ofrecemos'],['pdf','PDF']];
 function modulos(){return DATOS.taller.concat(DATOS.master,DATOS.vienen,DATOS.ofertas);}
 function indexar(){modulos().forEach(m=>{m.puntos.forEach(p=>TIT[p.id]=m.titulo+' · '+p.titulo);(m.propio||[]).forEach(c=>TIT[c.id]=m.titulo+' · Mi ejercicio · '+c.label);});DATOS.semanas.forEach(s=>s.tareas.forEach(t=>TIT[t.id]=t.t));}
 function todos(){return modulos().flatMap(m=>m.puntos);}
@@ -167,7 +167,7 @@ function pintar(k){
  if(k==='semana'){const h=hoyCR();let i=0;DATOS.semanas.forEach((s,j)=>{if(s.ini<=h)i=j;});const S=DATOS.semanas;return `<h2>Mi semana</h2><p class="lead">Dos o tres tareas por semana, del lunes 30 de noviembre al taller del 22 de mayo. Marque lo que vaya terminando.</p>${semana(S[i],true)}<h2>Lo que sigue</h2>${S.slice(i+1,i+4).map(s=>semana(s)).join('')}<details class="mas"><summary>Ver todas las semanas</summary>${S.filter((s,j)=>j<i||j>i+3).map(s=>semana(s)).join('')}</details>`;}
  if(k==='como')return DATOS.como;
  if(k==='taller')return `<h2>Taller «Plan de 90 días para tu negocio»</h2><p class="lead">Sábado 22 de mayo de 2027, presencial, de 9 a. m. a 1 p. m. (fecha por confirmar con usted). Cuatro módulos, cada uno con lo que se habla y el ejercicio.</p>`+DATOS.taller.map(modulo).join('');
- if(k==='master')return `<h2>6 masterclasses gratis</h2><p class="lead">Una cada dos meses, martes a las 7 p. m., por Zoom, 75 minutos.</p>`+DATOS.master.map(modulo).join('');
+ if(k==='master')return `<h2>Laboratorio de Imparables</h2><p class="lead">6 sesiones gratis al año: una cada dos meses, miércoles a las 7 p. m., por Zoom, 75 minutos.</p>`+DATOS.master.map(modulo).join('');
  if(k==='vienen')return `<h2>Talleres que vienen</h2><p class="lead">Son una propuesta: talleres que completan el camino del emprendedor. Cada uno trae la frase para dejar la expectativa sembrada al cerrar el anterior. Díganos cuáles le gustan y en qué orden.</p>`+DATOS.vienen.map(modulo).join('');
  if(k==='ofertas')return `<h2>Lo que ofrecemos</h2><p class="lead">Propuestas que usted todavía no ha confirmado. Aprobar una significa «sí la quiero ofrecer».</p>`+DATOS.ofertas.map(cuerpo).join('');
  return `<h2>PDF para leer, imprimir o mostrar</h2><div class="card">${DATOS.pdf.map(([u,t])=>`<div class="fila"><button class="btn" data-pdf="${u}" data-nom="${esc(t)}">📄 ${esc(t)}</button></div>`).join('')}<p class="msg" id="m-pdf"></p></div>`;}
