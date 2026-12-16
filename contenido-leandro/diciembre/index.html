@@ -176,12 +176,15 @@ async function extra(e,q){let b;if(b=q('data-vid')){const id=b.dataset.vid,d=DAT
 
 /* Videos: se bajan con avance (%), se guardan en memoria y se adelantan en orden cuando la portada aparece en pantalla (16-dic-2026). */
 const VC={},VP={},VB={};let VQ=Promise.resolve(),VO=null;
-function bajaVid(d){if(VC[d.id])return VC[d.id];VC[d.id]=(async()=>{const r=await fetch(d.video);if(!r.ok)throw new Error(r.status);const n=+r.headers.get('content-length')||0,rd=r.body.getReader(),buf=new Uint8Array(n||0),ps=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;if(n&&got+value.length<=n)buf.set(value,got);else ps.push(value);got+=value.length;const p=n?Math.min(99,Math.round(got*100/n)):0;if(p!==VP[d.id]){VP[d.id]=p;const b=VB[d.id];if(b&&b.isConnected&&b.disabled)b.textContent='Cargando '+p+' %';}}
-  let all=buf;if(!n||ps.length){all=new Uint8Array(got);let o=0;if(n){all.set(buf.subarray(0,Math.min(n,got)),0);o=Math.min(n,got);}for(const v of ps){all.set(v,o);o+=v.length;}}
+function bajaVid(d){if(VC[d.id])return VC[d.id];VC[d.id]=(async()=>{let er;for(const url of [VORIG+d.video,d.video]){try{const all=await bajaBytes(d,url);
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(K),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:all.slice(0,16),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-  const mp4=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(16,28)},key,all.subarray(28));VP[d.id]=100;return URL.createObjectURL(new Blob([mp4],{type:'video/mp4'}));})();return VC[d.id];}
+  const mp4=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(16,28)},key,all.subarray(28));VP[d.id]=100;return URL.createObjectURL(new Blob([mp4],{type:'video/mp4'}));}catch(x){er=x;VP[d.id]=0;}}throw er||new Error('video');})();return VC[d.id];}
+/* Origen directo (GitHub Pages, rápido y con CORS); si se traba 8 s sin recibir nada, se corta y se prueba el de esta misma página. */
+const VORIG='https://unonuevecr.com/contenido-leandro/diciembre/';
+async function bajaBytes(d,url){const ac=new AbortController();let t=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error(r.status);const n=+r.headers.get('content-length')||0,rd=r.body.getReader(),ps=[];let got=0;
+  for(;;){clearTimeout(t);t=setTimeout(()=>ac.abort(),8000);const {done,value}=await rd.read();if(done)break;ps.push(value);got+=value.length;const p=n?Math.min(99,Math.round(got*100/n)):0;if(p!==VP[d.id]){VP[d.id]=p;const b=VB[d.id];if(b&&b.isConnected&&b.disabled)b.textContent='Cargando '+p+' %';}}
+  const all=new Uint8Array(got);let o=0;for(const v of ps){all.set(v,o);o+=v.length;}return all;}finally{clearTimeout(t);}}
 function verVid(d,u){const box=document.getElementById('v-'+d.id);if(box)box.innerHTML=`<video src="${u}" controls autoplay playsinline poster="${d.portada}" style="width:240px;max-width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;display:block"></video>`;}
 function vigilaVid(){if(!('IntersectionObserver' in window))return;if(VO)VO.disconnect();VO=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;VO.unobserve(e.target);const d=DATOS.dias.find(x=>x.id===e.target.dataset.vid);if(d&&!VC[d.id])VQ=VQ.then(()=>bajaVid(d)).catch(()=>{delete VC[d.id];});}},{rootMargin:'300px'});document.querySelectorAll('[data-vid]').forEach(b=>VO.observe(b));}
 
