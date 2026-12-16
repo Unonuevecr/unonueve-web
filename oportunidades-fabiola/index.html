@@ -60,7 +60,10 @@ textarea{width:100%;min-height:64px;font:15px/1.45 var(--ui);border:1px solid va
 .vacio .s{font:500 26px/1.2 var(--serif);color:var(--ciruela);display:block;margin-bottom:6px}
 .ejec{background:var(--blush);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:14.5px}
 .ejec div{padding:2px 0}.ejec b{font:600 13px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);margin-right:6px}
-ul.temas{margin:4px 0 0;padding-left:18px}ul.temas li{margin:3px 0}
+ul.temas{margin:4px 0 0;padding-left:18px}
+.sec{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:20px 0 6px;padding-top:14px;border-top:1px solid var(--linea);font:500 22px/1.2 var(--serif);color:var(--ciruela)}
+.sec .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ciruela);color:#fff;font:600 14px/1 var(--lbl)}
+.sec small{font:600 12px/1 var(--lbl);letter-spacing:.14em;text-transform:uppercase;color:var(--mauve)}ul.temas li{margin:3px 0}
 .charla-b{display:block;width:100%;margin:12px 0 0;font:600 16px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;background:var(--crema);color:var(--ciruela);border:1.5px solid var(--mauve);border-radius:12px;padding:13px;cursor:pointer}
 .charla-b.lista{background:var(--ciruela);color:#fff;border-color:var(--ciruela)}
 #panel{position:fixed;inset:0;z-index:20;background:rgba(58,44,49,.55);display:none;overflow:auto;padding:24px 12px}
@@ -104,7 +107,7 @@ footer{text-align:center;color:var(--gris);font-size:13px;margin-top:30px}
   </div>
 </div></section>
 <div class="wrap">
-  <div class="guia">Marcá cada una: <b>Sí, me interesa</b>, <b>Tal vez</b> o <b>No me interesa</b>. Cuando decís que no, contanos por qué en dos palabras: así la búsqueda aprende y cada día te trae cosas más a tu medida. Las que marcás con <b>sí</b> le llegan a Gerson. En cada una podés tocar <b>Armar la charla</b>: te prepara la charla completa (resumen, de qué hablar, ejercicios y cómo medir antes, durante y después) para que la leas, la pruebes y decidas.</div>
+  <div class="guia">Marcá cada una: <b>Sí, me interesa</b>, <b>Tal vez</b> o <b>No me interesa</b>. Cuando decís que no, contanos por qué en dos palabras: así la búsqueda aprende y cada día te trae cosas más a tu medida. Las que marcás con <b>sí</b> le llegan a Gerson. Cada tarjeta muestra primero <b>la solicitud</b> (lo que pide la organización, tal cual) y después <b>en qué podemos aportar</b>. En cada una podés tocar <b>Armar la charla</b>: te prepara la charla completa (resumen, de qué hablar, ejercicios y cómo medir antes, durante y después) para que la leas, la pruebes y decidas.</div>
   <div class="barra" id="filtros">
     <button data-f="revisar" aria-pressed="true">Por revisar<span class="n" id="n-revisar"></span></button>
     <button data-f="si" aria-pressed="false">Me interesan<span class="n" id="n-si"></span></button>
@@ -132,6 +135,7 @@ function cuenta(){
   datos.forEach(o=>{if(o.estado==='si')c.si++;else if(o.estado==='no')c.no++;else c.revisar++;});
   Object.keys(c).forEach(k=>document.getElementById('n-'+k).textContent='('+c[k]+')');
 }
+function filas(txt,sep){return '<div class="ejec">'+String(txt).split(sep).map(x=>{const i=x.indexOf(':');return '<div>'+(i>0&&i<40?'<b>'+esc(x.slice(0,i))+'</b>'+esc(x.slice(i+1)):esc(x))+'</div>';}).join('')+'</div>';}
 function pinta(){
   cuenta();
   const vis=datos.filter(o=>filtro==='todas'||(filtro==='revisar'?(o.estado!=='si'&&o.estado!=='no'):o.estado===filtro));
@@ -144,12 +148,14 @@ function pinta(){
       '<h2>'+esc(o.titulo)+'</h2>'+
       '<div class="org">'+esc(o.organizacion)+(o.pais?' · '+esc(o.pais):'')+'</div>'+
       '<div class="datos">'+(o.fecha_limite?'<span><b>Cierra</b>'+fechaBonita(o.fecha_limite)+'</span>':'')+(o.monto?'<span><b>Monto</b>'+esc(o.monto)+'</span>':'')+'<span><b>Encaje</b>'+esc(o.puntaje)+'/10</span><span><b>Encontrada</b>'+fechaBonita(o.fecha)+'</span></div>'+
-      (o.resumen?'<div class="bloque"><div class="l">De qué se trata</div>'+esc(o.resumen)+'</div>':(o.por_que?'<div class="bloque"><div class="l">Por qué te sirve</div>'+esc(o.por_que)+'</div>':''))+
-      (o.resumen_ejecutivo?'<div class="ejec">'+String(o.resumen_ejecutivo).split(' · ').map(x=>{const i=x.indexOf(':');return '<div>'+(i>0?'<b>'+esc(x.slice(0,i))+'</b>'+esc(x.slice(i+1)):esc(x))+'</div>';}).join('')+'</div>':'')+
-      (o.temas?'<div class="bloque"><div class="l">De qué podés hablar</div><ul class="temas">'+String(o.temas).split(' | ').map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')+
-      (o.requisitos?'<div class="bloque"><div class="l">Qué piden</div>'+esc(o.requisitos)+'</div>':'')+
+      '<div class="sec"><span class="n">1</span>La solicitud<small>lo que pide la organización</small></div>'+
+      (o.resumen?'<div class="bloque"><div class="l">De qué se trata</div>'+esc(o.resumen)+'</div>':'')+
+      (o.solicitud?filas(o.solicitud,' | '):((o.resumen_ejecutivo?filas(o.resumen_ejecutivo,' · '):'')+(o.requisitos?'<div class="bloque"><div class="l">Qué piden</div>'+esc(o.requisitos)+'</div>':'')))+
+      '<a class="ver" href="'+esc(o.link)+'" target="_blank" rel="noopener">Ver la convocatoria original ↗</a>'+
+      '<div class="sec"><span class="n">2</span>En qué podemos aportar<small>lo que Fabiola les ofrece</small></div>'+
+      (o.temas?'<ul class="temas">'+String(o.temas).split(' | ').map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
+      (o.por_que?'<div class="bloque"><div class="l">Por qué te sirve</div>'+esc(o.por_que)+'</div>':'')+
       (o.que_hacer?'<div class="bloque"><div class="l">Siguiente paso</div>'+esc(o.que_hacer)+'</div>':'')+
-      '<a class="ver" href="'+esc(o.link)+'" target="_blank" rel="noopener">Ver la convocatoria ↗</a>'+
       '<button class="charla-b'+(o.tiene_propuesta?' lista':'')+'" data-charla="1">'+(o.tiene_propuesta?'Ver la charla armada':'Armar la charla')+'</button>'+
       '<div class="votos"><button class="b-si'+(est==='si'?' on':'')+'" data-v="si">Sí, me interesa</button><button class="b-tv'+(est==='tal_vez'?' on':'')+'" data-v="tal_vez">Tal vez</button><button class="b-no'+(est==='no'?' on':'')+'" data-v="no">No me interesa</button></div>'+
       '<div class="motivo"><div class="chips">'+MOTIVOS.map(m=>'<button type="button">'+esc(m)+'</button>').join('')+'</div>'+
@@ -208,6 +214,8 @@ function pintaCharla(p,o){
   const inv=p.inversion_sugerida||{};
   let t='<div class="cab"><div class="k">Propuesta de charla · '+esc(o.organizacion||'')+'</div><h3>'+esc(p.titulo_charla)+'</h3>'+(p.subtitulo?'<p>'+esc(p.subtitulo)+'</p>':'')+
     '<div class="fm">'+[f.duracion,f.modalidad,f.participantes,f.sesiones].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div><div class="cuerpo">';
+  t+='<h4><small>Primero</small>La solicitud: lo que pide '+esc(o.organizacion||'la organización')+'</h4>'+(o.solicitud?filas(o.solicitud,' | '):(o.resumen_ejecutivo?filas(o.resumen_ejecutivo,' · '):'<div>'+esc(o.requisitos||o.resumen||'')+'</div>'))+(o.link?'<div class="nota">Fuente: '+esc(o.link)+'</div>':'');
+  t+='<h4 style="margin-top:30px"><small>Después</small>Nuestra propuesta: en qué podemos aportar</h4>';
   t+='<h4><small>Para el cliente</small>Resumen general</h4><div>'+esc(p.resumen_general)+'</div>';
   t+='<h4><small>Para el cliente</small>Resumen ejecutivo</h4>'+lista(p.resumen_ejecutivo);
   t+='<h4><small>Para vos, Fabiola</small>Puntos de referencia: de qué podés hablar</h4>'+lista(p.puntos_de_referencia);
