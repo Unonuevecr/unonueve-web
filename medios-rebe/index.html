@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medios · Rebe Bustamante</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ciruela:#0D2240; --mauve:#C9A227; --blush:#F7F5F1; --crema:#EFE9DC; --linea:#E2DCCD; --tinta:#14213A; --gris:#5B6475;
+  --oro:#C9A227; --oro2:#EAD48E;
+  --si:#2F6B4A; --si-bg:#E5F0E9; --no:#9A4B3F; --no-bg:#F6E7E3; --tv:#9C7A14; --tv-bg:#F4EDD6;
+  --serif:"Cormorant Garamond",Georgia,serif; --lbl:Manrope,system-ui,sans-serif; --ui:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blush);color:var(--tinta);font:16px/1.55 var(--ui)}
+a{color:var(--ciruela)}
+.hero{background:radial-gradient(120% 140% at 85% 0%,#1A3560 0%,#0D2240 62%);color:#fff;padding:28px 18px 34px;border-bottom:3px solid var(--oro)}
+.hero .in{max-width:860px;margin:0 auto;display:flex;gap:18px;align-items:center}
+.hero img{width:120px;height:auto;flex:none}
+.hero .k{font:600 12px/1 var(--lbl);letter-spacing:.24em;text-transform:uppercase;color:var(--oro2)}
+.hero h1{font:600 40px/1.05 var(--serif);margin:8px 0 6px}
+.hero h1 i{color:var(--oro2);font-style:italic}
+.hero p{margin:0;color:#D9D6CC;font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 70px}
+.barra{position:sticky;top:0;z-index:5;background:linear-gradient(var(--blush) 78%,transparent);padding:14px 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.barra button{font:600 15px/1 var(--lbl);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--linea);background:#fff;color:var(--gris);border-radius:99px;padding:9px 15px;cursor:pointer}
+.barra button[aria-pressed="true"]{background:var(--ciruela);border-color:var(--ciruela);color:#fff}
+.barra .n{opacity:.75;margin-left:4px}
+.guia{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px 18px;margin:16px 0 6px;font-size:15px;color:var(--gris)}
+.guia b{color:var(--tinta)}
+.card{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:20px 20px 16px;margin:14px 0;box-shadow:0 1px 0 rgba(92,70,78,.04)}
+.card.si{border-color:var(--si)} .card.no{opacity:.72} .card.tal_vez{border-color:var(--mauve)}
+.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{font:600 12.5px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:var(--crema);color:var(--ciruela)}
+.pill.c{background:transparent;border:1px solid var(--linea);color:var(--gris)}
+.pill.nuevo{background:var(--oro);color:var(--ciruela)}
+h2{font:600 26px/1.15 var(--serif);margin:0 0 4px;color:var(--ciruela)}
+.org{color:var(--gris);font-size:15px;margin-bottom:10px}
+.datos{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;margin:0 0 12px}
+.datos span b{font:600 13px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);margin-right:6px}
+.bloque{margin:8px 0}
+.bloque .l{font:600 13px/1.2 var(--lbl);letter-spacing:.12em;text-transform:uppercase;color:var(--mauve);margin-bottom:2px}
+.ver{display:inline-block;margin:6px 0 4px;font:600 15px var(--ui);text-decoration:none;border-bottom:1.5px solid var(--mauve)}
+.votos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--linea)}
+.votos button{flex:1 1 150px;font:600 16px/1 var(--lbl);letter-spacing:.08em;text-transform:uppercase;border-radius:12px;padding:13px 10px;cursor:pointer;border:1.5px solid var(--linea);background:#fff;color:var(--tinta)}
+.votos .b-si{border-color:var(--si);color:var(--si)} .votos .b-si.on{background:var(--si);color:#fff}
+.votos .b-tv.on{background:var(--tv);border-color:var(--tv);color:#fff}
+.votos .b-no{border-color:var(--no);color:var(--no)} .votos .b-no.on{background:var(--no);color:#fff}
+.motivo{display:none;margin-top:12px}
+.motivo.ver2{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{font:500 14px var(--ui);border:1px solid var(--linea);background:var(--blush);border-radius:99px;padding:6px 11px;cursor:pointer;color:var(--tinta)}
+.chips button.on{background:var(--ciruela);color:#fff;border-color:var(--ciruela)}
+textarea{width:100%;min-height:64px;font:15px/1.45 var(--ui);border:1px solid var(--linea);border-radius:12px;padding:10px 12px;resize:vertical;color:var(--tinta)}
+.guardar{margin-top:8px;font:600 15px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;background:var(--ciruela);color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
+.estado{font-size:14px;color:var(--si);margin-top:8px;min-height:1em}
+.vacio{text-align:center;color:var(--gris);padding:50px 10px;font-size:16px}
+.vacio .s{font:600 26px/1.15 var(--serif);color:var(--ciruela);display:block;margin-bottom:6px}
+.ejec{background:var(--blush);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.ejec div{padding:2px 0}.ejec b{font:600 13px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);margin-right:6px}
+ul.temas{margin:4px 0 0;padding-left:18px}
+.sec{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:20px 0 6px;padding-top:14px;border-top:1px solid var(--linea);font:600 22px/1.2 var(--serif);color:var(--ciruela)}
+.sec .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--oro);color:var(--ciruela);font:600 14px/1 var(--lbl)}
+.sec small{font:600 12px/1 var(--lbl);letter-spacing:.14em;text-transform:uppercase;color:var(--mauve)}ul.temas li{margin:3px 0}
+.charla-b{display:block;width:100%;margin:12px 0 0;font:600 16px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;background:var(--crema);color:var(--ciruela);border:1.5px solid var(--mauve);border-radius:12px;padding:13px;cursor:pointer}
+.charla-b.lista{background:var(--ciruela);color:var(--oro2);border-color:var(--ciruela)}
+#panel{position:fixed;inset:0;z-index:20;background:rgba(58,44,49,.55);display:none;overflow:auto;padding:24px 12px}
+#panel.abierto{display:block}
+#panel .hoja{max-width:820px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden}
+#panel .cab{background:var(--ciruela);color:#fff;padding:24px 26px;border-bottom:3px solid var(--oro)}
+#panel .cab .k{font:600 12px/1 var(--lbl);letter-spacing:.22em;text-transform:uppercase;color:var(--oro2)}
+#panel .cab h3{font:600 34px/1.08 var(--serif);margin:8px 0 4px}
+#panel .cab p{margin:0;color:#D9D6CC}
+#panel .cab .fm{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#panel .cab .fm span{font:600 12.5px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:7px 10px;border-radius:99px}
+#panel .cuerpo{padding:8px 26px 26px}
+#panel h4{font:600 24px/1.2 var(--serif);color:var(--ciruela);margin:22px 0 6px;padding-top:14px;border-top:1px solid var(--linea)}
+#panel h4 small{font:600 12.5px/1 var(--lbl);letter-spacing:.14em;text-transform:uppercase;color:var(--mauve);display:block;margin-bottom:4px}
+#panel h5{font:600 14px/1.2 var(--lbl);letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);margin:12px 0 4px}
+#panel ul,#panel ol{margin:4px 0;padding-left:20px}#panel li{margin:3px 0}
+#panel table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+#panel th{font:600 12.5px/1.2 var(--lbl);letter-spacing:.08em;text-transform:uppercase;color:var(--mauve);text-align:left;border-bottom:1.5px solid var(--linea);padding:6px}
+#panel td{border-bottom:1px solid var(--linea);padding:7px 6px;vertical-align:top}
+#panel .ej{background:var(--blush);border-radius:14px;padding:12px 16px;margin:10px 0}
+#panel .ej .t{font:600 20px/1.2 var(--serif);color:var(--ciruela)}
+#panel .nota{font-size:13.5px;color:var(--gris)}
+#panel .acc{position:sticky;top:-24px;background:#1B2550;padding:10px;border-radius:0 0 14px 14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:820px;margin:0 auto 10px}
+#panel .acc button{font:600 14px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;border:0;border-radius:99px;padding:10px 14px;cursor:pointer;background:#fff;color:var(--ciruela)}
+#panel .acc .x{background:var(--ciruela);color:#fff}
+#panel .cargando{padding:60px 26px;text-align:center;color:var(--gris)}
+#panel .cargando .s{font:600 26px/1.15 var(--serif);color:var(--ciruela);display:block;margin-bottom:6px}
+#panel .hoja{overflow-wrap:break-word}#panel .cab .fm span{white-space:normal;line-height:1.3;max-width:100%}h2,#panel .cab h3,#panel h4{overflow-wrap:break-word}
+@media (max-width:640px){#panel .cab h3{font-size:21px!important}#panel h4{font-size:17px}h2{font-size:19px!important}.hero h1{font-size:25px!important}#panel{padding:24px 6px}#panel .cuerpo{padding:6px 16px 20px}#panel .cab{padding:20px 18px}#panel .cab h3{font-size:27px}#panel table{display:block;overflow-x:auto;font-size:13px}#panel td,#panel th{min-width:110px}}
+@media print{body>*:not(#panel){display:none!important}#panel{position:static;background:#fff;padding:0;display:block}#panel .acc{display:none}#panel .hoja{border-radius:0}#panel .cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}#panel .ej{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}#panel tr{break-inside:avoid}}
+footer{text-align:center;color:var(--gris);font-size:13px;margin-top:30px}
+@media (max-width:560px){.hero h1{font-size:31px}h2{font-size:22px}}
+.carta{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--oro);border-radius:10px;padding:26px 28px;margin:10px 0 6px;font:16px/1.65 var(--ui);color:var(--tinta)}
+.carta p{margin:0 0 12px}
+.carta-cab{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--linea);padding-bottom:14px;margin-bottom:16px}
+.carta-cab img{width:96px;height:auto}.carta-cab b{display:block;font:600 22px/1.1 var(--serif);color:var(--ciruela)}.carta-cab span{font-size:13px;color:var(--gris);letter-spacing:.04em}
+.carta-asunto{font-size:14.5px;color:var(--gris);margin-bottom:14px}
+.carta-firma{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:6px;border-top:1px solid var(--linea);padding-top:14px}
+.carta-firma b{display:block;font:600 22px/1.1 var(--serif);color:var(--ciruela)}.carta-firma span{display:block;font-size:13.5px;color:var(--gris)}
+.carta-firma img{width:74px;height:auto;flex:none}
+.sellos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.sellos span{font:600 11.5px/1 var(--lbl);letter-spacing:.06em;text-transform:uppercase;color:var(--ciruela);background:var(--crema);border:1px solid #E3D6AE;border-radius:99px;padding:7px 11px}
+.botones-carta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.botones-carta button{font:600 14px/1 var(--lbl);background:var(--ciruela);color:#fff;border:0;border-radius:99px;padding:11px 16px;cursor:pointer}
+.botones-carta button+button{background:#fff;color:var(--ciruela);border:1.5px solid var(--ciruela)}
+.wa{background:#E7F6E9;border-radius:10px;padding:14px 16px;white-space:pre-wrap}
+@media (max-width:560px){.carta{padding:18px 16px}.carta-firma{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="in">
+  <img src="img/logo.png" alt="Rebe Bustamante">
+  <div>
+    <div class="k">Rebe Bustamante · Medios</div>
+    <h1>Televisión, radio <i>y podcasts</i></h1>
+    <p>Programas donde Rebe puede ir como invitada. Se actualiza todos los días a las 7:25 a.&nbsp;m.</p>
+  </div>
+</div></section>
+<div class="wrap">
+  <div class="guia">Cada tarjeta muestra primero <b>el programa</b>: de qué trata, su público y el contacto de producción, con el enlace a la fuente. Después van <b>los temas que le proponemos</b>. Marque cada uno: <b>Sí, me interesa</b>, <b>Tal vez</b> o <b>No me interesa</b> (si es no, diga por qué en dos palabras: la búsqueda aprende). Con <b>Armar la carta</b> se redacta la carta de propuesta para la producción, con sus credenciales, el sitio web, tres temas con preguntas y una versión corta para WhatsApp.</div>
+  <div class="barra" id="filtros">
+    <button data-f="revisar" aria-pressed="true">Por revisar<span class="n" id="n-revisar"></span></button>
+    <button data-f="si" aria-pressed="false">Me interesan<span class="n" id="n-si"></span></button>
+    <button data-f="no" aria-pressed="false">Descartadas<span class="n" id="n-no"></span></button>
+    <button data-f="todas" aria-pressed="false">Todas<span class="n" id="n-todas"></span></button>
+  </div>
+  <div id="lista"><div class="vacio"><span class="s">Cargando…</span></div></div>
+  <footer>Preparado para Rebe Bustamante · rebebcr.com</footer>
+</div>
+<div id="panel" role="dialog" aria-modal="true"><div class="acc"><button id="p-copiar">Copiar todo</button><button id="p-imprimir">Imprimir o guardar PDF</button><button id="p-rehacer">Rehacer</button><button class="x" id="p-cerrar">Cerrar ✕</button></div><div class="hoja" id="p-hoja"></div></div>
+<script>
+const API='https://n8n-unonueve-n8n.i5i6e4.easypanel.host/webhook/medios-rebe';
+const MOTIVOS=['No es mi público','Programa muy chico','No me gusta el tono','No me da el tiempo','Ya fui a ese programa','No sale al aire'];
+let datos=[], filtro='revisar';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['','ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
+const fechaBonita=f=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||'');return m?Number(m[3])+' '+MES[Number(m[2])]+' '+m[1]:esc(f)};
+async function api(obj){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(JSON.stringify(obj))});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+function cuenta(){
+  const c={revisar:0,si:0,no:0,todas:datos.length};
+  datos.forEach(o=>{if(o.estado==='si')c.si++;else if(o.estado==='no')c.no++;else c.revisar++;});
+  Object.keys(c).forEach(k=>document.getElementById('n-'+k).textContent='('+c[k]+')');
+}
+function filas(txt,sep){return '<div class="ejec">'+String(txt).split(sep).map(x=>{const i=x.indexOf(':');return '<div>'+(i>0&&i<40?'<b>'+esc(x.slice(0,i))+'</b>'+esc(x.slice(i+1)):esc(x))+'</div>';}).join('')+'</div>';}
+function solicitud(o){
+  const f=[['El programa',o.solicitud||o.resumen],['Su público',o.para_quien],['Dónde encaja Rebe',o.requisitos],['Qué enviar',o.entregables],['Escribirles',o.fecha_limite?fechaBonita(o.fecha_limite):''],['Contacto',o.como_aplicar||o.que_hacer]];
+  return '<div class="ejec">'+f.filter(x=>x[1]).map(x=>'<div><b>'+x[0]+'</b>'+(x[0]==='Escribirles'?x[1]:esc(x[1]))+'</div>').join('')+'</div>';
+}
+function pinta(){
+  cuenta();
+  const vis=datos.filter(o=>filtro==='todas'||(filtro==='revisar'?(o.estado!=='si'&&o.estado!=='no'):o.estado===filtro));
+  const L=document.getElementById('lista');
+  if(!vis.length){L.innerHTML='<div class="vacio"><span class="s">'+(filtro==='revisar'?'Todo revisado por hoy':'Nada por aquí todavía')+'</span>'+(filtro==='revisar'?'Mañana a las 7 a. m. llegan oportunidades nuevas.':'')+'</div>';return;}
+  L.innerHTML=vis.map(o=>{
+    const est=o.estado||'nuevo';
+    return '<article class="card '+est+'" data-id="'+esc(o.opp_id)+'">'+
+      '<div class="top">'+(est==='nuevo'?'<span class="pill nuevo">Nueva</span>':'')+(o.tipo?'<span class="pill">'+esc(o.tipo)+'</span>':'')+(o.categoria?'<span class="pill c">'+esc(o.categoria)+'</span>':'')+'</div>'+
+      '<h2>'+esc(o.titulo)+'</h2>'+
+      '<div class="org">'+esc(o.organizacion)+(o.pais?' · '+esc(o.pais):'')+'</div>'+
+      '<div class="datos">'+'<span><b>Encaje</b>'+esc(o.puntaje)+'/10</span><span><b>Encontrada</b>'+fechaBonita(o.fecha)+'</span></div>'+
+      '<div class="sec"><span class="n">1</span>El programa<small>tal como se presenta</small></div>'+
+      solicitud(o)+
+      '<a class="ver" href="'+esc(o.link)+'" target="_blank" rel="noopener">Ver el programa ↗</a>'+
+      '<div class="sec"><span class="n">2</span>Temas que le proponemos<small>pensados para su público</small></div>'+
+      (o.aporte?'<ul class="temas">'+String(o.aporte).split(' | ').map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
+      (o.por_que?'<div class="bloque"><div class="l">Por qué le sirve</div>'+esc(o.por_que)+'</div>':'')+
+      (o.que_hacer?'<div class="bloque"><div class="l">Siguiente paso</div>'+esc(o.que_hacer)+'</div>':'')+
+      '<button class="charla-b'+(o.tiene_propuesta?' lista':'')+'" data-charla="1">'+(o.tiene_propuesta?'Ver la carta':'Armar la carta')+'</button>'+
+      '<div class="votos"><button class="b-si'+(est==='si'?' on':'')+'" data-v="si">Sí, me interesa</button><button class="b-tv'+(est==='tal_vez'?' on':'')+'" data-v="tal_vez">Tal vez</button><button class="b-no'+(est==='no'?' on':'')+'" data-v="no">No me interesa</button></div>'+
+      '<div class="motivo"><div class="chips">'+MOTIVOS.map(m=>'<button type="button">'+esc(m)+'</button>').join('')+'</div>'+
+      '<textarea placeholder="¿Algo más? (opcional)">'+esc(o.motivo)+'</textarea><button class="guardar">Guardar</button></div>'+
+      '<div class="estado">'+(o.votado_el?'Marcada el '+esc(o.votado_el):'')+'</div>'+
+    '</article>';
+  }).join('');
+}
+async function votar(card,estado,motivo){
+  const id=card.dataset.id, st=card.querySelector('.estado');
+  st.style.color='var(--gris)'; st.textContent='Guardando…';
+  try{
+    const r=await api({accion:'votar',opp_id:id,estado,motivo:motivo||''});
+    datos=r.oportunidades||datos; pinta();
+  }catch(e){st.style.color='var(--no)';st.textContent='No se pudo guardar. Revise la conexión e intente de nuevo.';}
+}
+document.getElementById('lista').addEventListener('click',e=>{
+  const card=e.target.closest('.card'); if(!card) return;
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.charla){abrirCharla(card.dataset.id,false);return;}
+  const mot=card.querySelector('.motivo');
+  if(b.dataset.v){
+    card.dataset.voto=b.dataset.v;
+    card.querySelectorAll('.votos button').forEach(x=>x.classList.toggle('on',x===b));
+    mot.classList.add('ver2');
+    mot.querySelector('.chips').style.display=b.dataset.v==='no'?'flex':'none';
+    mot.querySelector('textarea').placeholder=b.dataset.v==='no'?'¿Por qué no? (opcional)':(b.dataset.v==='si'?'¿Algo que Gerson deba saber? (opcional)':'¿Qué le hace dudar? (opcional)');
+    return;
+  }
+  if(b.closest('.chips')){b.classList.toggle('on');return;}
+  if(b.classList.contains('guardar')){
+    const v=card.dataset.voto; if(!v) return;
+    const chips=[...card.querySelectorAll('.chips button.on')].map(x=>x.textContent);
+    const txt=card.querySelector('textarea').value.trim();
+    votar(card,v,[...chips,txt].filter(Boolean).join(' · '));
+  }
+});
+document.getElementById('filtros').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  filtro=b.dataset.f;
+  document.querySelectorAll('#filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  pinta();
+});
+api({accion:'listar'}).then(r=>{datos=r.oportunidades||[];pinta();}).catch(()=>{document.getElementById('lista').innerHTML='<div class="vacio"><span class="s">No se pudo cargar</span>Recargue la página en un momento.</div>';});
+
+const API_CHARLA='https://n8n-unonueve-n8n.i5i6e4.easypanel.host/webhook/medios-rebe-charla';
+const P=document.getElementById('panel'), H=document.getElementById('p-hoja');
+let charlaId='', charlaTxt='';
+const arr=x=>Array.isArray(x)?x:(x?[x]:[]);
+const lista=(x,tag)=>{const a=arr(x).filter(Boolean);return a.length?'<'+(tag||'ul')+'>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</'+(tag||'ul')+'>':''};
+const par=(l,v)=>v?'<h5>'+esc(l)+'</h5><div>'+esc(v)+'</div>':'';
+const SELLOS=['20+ años en Recursos Humanos','500+ empresas capacitadas','15+ países de Latinoamérica','Autora de «Bendito Desierto»','Speaker acreditada ICSF (CR-085)','Metodología y Cultura Disney','CEO fundadora de GTI','Country Manager · Psicoweb CR'];
+const FIRMA=['Rebe Bustamante','Consultora en Recursos Humanos y conferencista · Autora de «Bendito Desierto»','rebebcr.com · WhatsApp 8751-7643 · rbustamante@gticr.net · Instagram @rebe_bustamante_speaker'];
+let cartaTxt='', waTxt='';
+function pintaCharla(p,o){
+  const G=p.el_programa||{}, C=p.carta||{}, F=p.formato_sugerido||{};
+  let t='<div class="cab"><div class="k">Carta para · '+esc(G.medio||o.organizacion||'')+'</div><h3>'+esc(G.nombre||o.titulo||'')+'</h3>'+(p.asunto?'<p>Asunto: '+esc(p.asunto)+'</p>':'')+'</div><div class="cuerpo">';
+  const gf=[['El programa',G.formato||o.solicitud],['Su público',G.publico||o.para_quien],['Contacto',G.contacto||o.como_aplicar]];
+  t+='<h4><small>Primero</small>El programa</h4><div class="ejec">'+gf.filter(x=>x[1]).map(x=>'<div><b>'+x[0]+'</b>'+esc(x[1])+'</div>').join('')+'</div>'+(o.link?'<div class="nota">Fuente: '+esc(o.link)+'</div>':'');
+  t+='<h4 style="margin-top:30px"><small>Después</small>La carta</h4>';
+  t+='<div class="carta"><div class="carta-cab"><img src="img/logo-navy.png" alt="Rebe Bustamante"><div><b>Rebe Bustamante</b><span>Cultura organizacional y liderazgo consciente</span></div></div>'+
+     (p.asunto?'<div class="carta-asunto"><b>Asunto:</b> '+esc(p.asunto)+'</div>':'')+
+     '<p>'+esc(C.saludo||'')+'</p>'+arr(C.parrafos).map(x=>'<p>'+esc(x)+'</p>').join('')+'<p>'+esc(C.despedida||'Con gusto,')+'</p>'+
+     '<div class="carta-firma"><div><b>'+esc(FIRMA[0])+'</b><span>'+esc(FIRMA[1])+'</span><span>'+esc(FIRMA[2])+'</span></div><img src="img/libro.png" alt="Bendito Desierto"></div>'+
+     '<div class="sellos">'+SELLOS.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div>';
+  t+='<div class="botones-carta"><button data-copia="carta">Copiar la carta</button><button data-copia="wa">Copiar versión WhatsApp</button></div>';
+  if(p.mensaje_whatsapp) t+='<h4><small>Corto</small>Versión para WhatsApp o mensaje directo</h4><div class="wa">'+esc(p.mensaje_whatsapp)+'</div>';
+  t+='<h4>Temas que proponemos</h4>'+arr(p.temas_propuestos).map((e,i)=>'<div class="ej"><div class="t">'+(i+1)+'. '+esc(e.titulo)+'</div>'+(e.angulo?'<div>'+esc(e.angulo)+'</div>':'')+(e.que_se_lleva_la_audiencia?'<h5>Qué se lleva su audiencia</h5><div>'+esc(e.que_se_lleva_la_audiencia)+'</div>':'')+(arr(e.preguntas_sugeridas).length?'<h5>Preguntas que puede usar la producción</h5>'+lista(e.preguntas_sugeridas,'ol'):'')+'</div>').join('');
+  t+='<h4>Formato sugerido</h4>'+par('Segmento',F.segmento)+par('Duración',F.duracion)+par('Qué lleva Rebe',F.que_lleva_rebe);
+  t+=par('Por qué Rebe',p.por_que_rebe);
+  if(arr(p.preguntas_para_la_produccion).length) t+='<h4>Antes de enviar: lo que no sabemos del programa</h4>'+lista(p.preguntas_para_la_produccion);
+  if(arr(p.seguimiento).length) t+='<h4>Seguimiento</h4>'+lista(p.seguimiento,'ol');
+  t+='<p class="nota" style="margin-top:22px">Borrador para Rebe Bustamante · revíselo y ajústelo antes de enviarlo. Nada se envía solo.</p></div>';
+  H.innerHTML=t;
+  charlaTxt=H.innerText;
+  cartaTxt=(p.asunto?'Asunto: '+p.asunto+'\n\n':'')+[C.saludo].concat(arr(C.parrafos)).concat([C.despedida||'Con gusto,','',FIRMA[0],FIRMA[1],FIRMA[2]]).filter(x=>x!==undefined).join('\n\n').replace(/\n\n\n\n/g,'\n\n');
+  waTxt=p.mensaje_whatsapp||'';
+  H.querySelectorAll('[data-copia]').forEach(b=>b.onclick=async()=>{const tx=b.dataset.copia==='wa'?waTxt:cartaTxt;try{await navigator.clipboard.writeText(tx);const o2=b.textContent;b.textContent='¡Copiado!';setTimeout(()=>b.textContent=o2,1800);}catch(_){}});
+}
+async function abrirCharla(id,rehacer,nota){
+  charlaId=id; const o=datos.find(x=>x.opp_id===id)||{};
+  P.classList.add('abierto'); document.body.style.overflow='hidden';
+  H.innerHTML='<div class="cargando"><span class="s">'+(o.tiene_propuesta&&!rehacer?'Abriendo la carta…':'Redactando la carta…')+'</span>'+(o.tiene_propuesta&&!rehacer?'':'Tarda como un minuto. No cierre esta ventana.')+'</div>';
+  try{
+    const r=await fetch(API_CHARLA,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(JSON.stringify({opp_id:id,rehacer:!!rehacer,nota:nota||''}))});
+    const j=await r.json();
+    if(!j.ok||!j.propuesta) throw new Error(j.error||'sin propuesta');
+    o.tiene_propuesta=true; pinta(); pintaCharla(j.propuesta,o);
+  }catch(e){H.innerHTML='<div class="cargando"><span class="s">No se pudo armar ahora</span>'+esc(e.message||'')+' Intente de nuevo en un momento.</div>';}
+}
+function cerrar(){P.classList.remove('abierto');document.body.style.overflow='';}
+document.getElementById('p-cerrar').onclick=cerrar;
+P.addEventListener('click',e=>{if(e.target===P)cerrar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();});
+document.getElementById('p-imprimir').onclick=()=>window.print();
+document.getElementById('p-copiar').onclick=async e=>{try{await navigator.clipboard.writeText(charlaTxt);e.target.textContent='¡Copiado!';setTimeout(()=>e.target.textContent='Copiar todo',1800);}catch(_){}};
+document.getElementById('p-rehacer').onclick=()=>{const n=prompt('¿Qué quiere que cambie? (por ejemplo: más corta, otro tema, más cercana, para radio). Puede dejarlo vacío.','');if(n===null)return;abrirCharla(charlaId,true,n);};
+</script>
+</body>
+</html>
