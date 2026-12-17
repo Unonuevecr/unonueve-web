@@ -93,6 +93,32 @@ ul.temas{margin:4px 0 0;padding-left:18px}
 #panel .cargando .s{font:500 26px/1.2 var(--serif);color:var(--ciruela);display:block;margin-bottom:6px}
 @media (max-width:640px){#panel{padding:24px 6px}#panel .cuerpo{padding:6px 16px 20px}#panel .cab{padding:20px 18px}#panel .cab h3{font-size:27px}#panel table{display:block;overflow-x:auto;font-size:13px}#panel td,#panel th{min-width:110px}}
 @media print{body>*:not(#panel){display:none!important}#panel{position:static;background:#fff;padding:0;display:block}#panel .acc{display:none}#panel .hoja{border-radius:0}#panel .cab{-webkit-print-color-adjust:exact;print-color-adjust:exact}#panel .ej{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}#panel tr{break-inside:avoid}}
+
+.grupos{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.grupos button{font:600 15px/1 var(--lbl);letter-spacing:.06em;border:1.5px solid var(--mauve);background:var(--crema);color:var(--ciruela);border-radius:12px;padding:10px 14px;cursor:pointer}
+.grupos button[aria-pressed="true"]{background:var(--mauve);color:#fff}
+.grupos .n{opacity:.8;margin-left:4px}
+.barra .hoy{margin-left:auto}
+.libre-b{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:600 15px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--ciruela);border:0;border-radius:99px;padding:11px 16px;cursor:pointer}
+.contacto{background:var(--crema);border-radius:12px;padding:9px 13px;margin:8px 0;font-size:14.5px;word-break:break-word}
+.contacto b{font:600 13px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;color:var(--mauve);margin-right:6px}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acciones .charla-b{flex:1 1 220px;margin:0}
+.carta-b{flex:1 1 220px;font:600 16px/1 var(--lbl);letter-spacing:.1em;text-transform:uppercase;background:var(--ciruela);color:#fff;border:1.5px solid var(--ciruela);border-radius:12px;padding:13px;cursor:pointer}
+.carta-b.lista{background:#fff;color:var(--ciruela)}
+#panel .tipos{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+#panel .tipos button{font:600 13px/1 var(--lbl);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:99px;padding:8px 12px;cursor:pointer}
+#panel .tipos button.on{background:#fff;color:var(--ciruela)}
+#panel .carta{white-space:pre-wrap;background:var(--blush);border-radius:16px;padding:18px 20px;font:16px/1.6 var(--ui);margin:8px 0}
+#panel .corto{white-space:pre-wrap;background:#EEF3EF;border-radius:14px;padding:14px 16px;font-size:15px}
+#panel .para{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+#panel .para b{font:600 13px/1.6 var(--lbl);letter-spacing:.1em;text-transform:uppercase;color:var(--mauve)}
+#panel .aviso{background:#FFF7E6;border:1px solid #EBD9B0;border-radius:14px;padding:10px 14px;font-size:14.5px}
+#panel form.libre{display:grid;gap:12px}
+#panel form.libre label{font:600 13px/1.2 var(--lbl);letter-spacing:.1em;text-transform:uppercase;color:var(--mauve)}
+#panel form.libre input,#panel form.libre select{width:100%;font:15px var(--ui);border:1px solid var(--linea);border-radius:12px;padding:11px 12px;color:var(--tinta);background:#fff;margin-top:4px}
+#panel form.libre textarea{margin-top:4px}
+#panel form.libre .guardar{justify-self:start}
 footer{text-align:center;color:var(--gris);font-size:13px;margin-top:30px}
 @media (max-width:560px){.hero h1{font-size:31px}h2{font-size:22px}}
 </style>
@@ -102,61 +128,84 @@ footer{text-align:center;color:var(--gris);font-size:13px;margin-top:30px}
   <img src="img/fm.png" alt="FM">
   <div>
     <div class="k">Fabiola Murillo · Oportunidades</div>
-    <h1>Charlas, capacitaciones <i>y marcas</i></h1>
+    <h1>Contrataciones, medios <i>y marcas</i></h1>
     <p>Lo que encontramos en la web para vos. Se actualiza todos los días a las 7 a.&nbsp;m.</p>
+    <button class="libre-b" id="b-libre">✉️ Carta libre: escribile a quien vos querás</button>
   </div>
 </div></section>
 <div class="wrap">
-  <div class="guia">Marcá cada una: <b>Sí, me interesa</b>, <b>Tal vez</b> o <b>No me interesa</b>. Cuando decís que no, contanos por qué en dos palabras: así la búsqueda aprende y cada día te trae cosas más a tu medida. Las que marcás con <b>sí</b> le llegan a Gerson. Cada tarjeta muestra primero <b>la solicitud</b> (lo que pide la organización, tal cual) y después <b>en qué podemos aportar</b>. En cada una podés tocar <b>Armar la charla</b>: te prepara la charla completa (resumen, de qué hablar, ejercicios y cómo medir antes, durante y después) para que la leas, la pruebes y decidas.</div>
+  <div class="guia">Cada día buscamos cuatro tipos de oportunidades: <b>contrataciones</b> (licitaciones, convocatorias de speakers, empresas que contratan charlas), <b>medios</b> (programas, podcasts y revistas donde podés salir entrevistada), <b>vocería y empresas</b> (marcas que buscan comunicadoras, presentadoras o creadoras) y <b>canjes</b> (marcas de ropa, vehículos, belleza, hoteles… que dan producto a cambio de contenido). Cada tarjeta muestra primero <b>la solicitud</b> y después <b>en qué podemos aportar</b>. Con <b>Redactar la carta</b> te sale la carta lista para enviar (y una versión corta para WhatsApp). Marcá cada una con <b>Sí</b>, <b>Tal vez</b> o <b>No</b>: así la búsqueda aprende lo que te sirve.</div>
+  <div class="grupos" id="grupos">
+    <button data-g="todas" aria-pressed="true">Todas<span class="n" id="g-todas"></span></button>
+    <button data-g="contratacion" aria-pressed="false">💼 Contrataciones<span class="n" id="g-contratacion"></span></button>
+    <button data-g="medio" aria-pressed="false">🎙️ Medios<span class="n" id="g-medio"></span></button>
+    <button data-g="vocera" aria-pressed="false">📣 Vocería y empresas<span class="n" id="g-vocera"></span></button>
+    <button data-g="canje" aria-pressed="false">🤝 Canjes<span class="n" id="g-canje"></span></button>
+  </div>
   <div class="barra" id="filtros">
     <button data-f="revisar" aria-pressed="true">Por revisar<span class="n" id="n-revisar"></span></button>
     <button data-f="si" aria-pressed="false">Me interesan<span class="n" id="n-si"></span></button>
     <button data-f="no" aria-pressed="false">Descartadas<span class="n" id="n-no"></span></button>
     <button data-f="todas" aria-pressed="false">Todas<span class="n" id="n-todas"></span></button>
+    <button class="hoy" data-hoy="1" aria-pressed="false">Solo las de hoy</button>
   </div>
   <div id="lista"><div class="vacio"><span class="s">Cargando…</span></div></div>
   <footer>Hecho por UNONUEVECR para Fabiola Murillo · EN VOZ ALTA®</footer>
 </div>
-<div id="panel" role="dialog" aria-modal="true"><div class="acc"><button id="p-copiar">Copiar texto</button><button id="p-imprimir">Imprimir o guardar PDF</button><button id="p-rehacer">Rehacer</button><button class="x" id="p-cerrar">Cerrar ✕</button></div><div class="hoja" id="p-hoja"></div></div>
+<div id="panel" role="dialog" aria-modal="true"><div class="acc" id="p-acc"></div><div class="hoja" id="p-hoja"></div></div>
 <script>
-const API='https://n8n-unonueve-n8n.i5i6e4.easypanel.host/webhook/oportunidades-fabiola';
+const N8N='https://n8n-unonueve-n8n.i5i6e4.easypanel.host/webhook/';
+const API=N8N+'oportunidades-fabiola', API_CHARLA=N8N+'oportunidades-fabiola-charla', API_CARTA=N8N+'oportunidades-fabiola-carta';
 const MOTIVOS=['No es mi tema','Paga poco o no paga','Muy lejos','No me da el tiempo','No me gusta la organización','Muy chico','Ya lo conocía'];
-let datos=[], filtro='revisar';
+let datos=[], filtro='revisar', grupo='todas', soloHoy=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MES=['','ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'];
 const fechaBonita=f=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||'');return m?Number(m[3])+' '+MES[Number(m[2])]+' '+m[1]:esc(f)};
-async function api(obj){
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(JSON.stringify(obj))});
+const grupoDe=o=>{const t=(o.categoria||'')+' '+(o.tipo||'');return /medios de comunicaci|medio \/ entrevista/i.test(t)?'medio':/canje|alianza/i.test(t)?'canje':/^marcas|marca \/ vocera/i.test(t)?'vocera':'contratacion';};
+const TIPO_CARTA={contratacion:'postulacion',medio:'medio',vocera:'vocera',canje:'canje'};
+const NOMBRE_TIPO={postulacion:'Postulación',medio:'Medio de comunicación',vocera:'Vocería / empresa',canje:'Canje / alianza'};
+async function post(url,obj){
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(JSON.stringify(obj))});
   if(!r.ok) throw new Error('HTTP '+r.status);
   return r.json();
 }
+const api=obj=>post(API,obj);
+const ultimaFecha=()=>datos.reduce((m,o)=>String(o.fecha||'')>m?String(o.fecha):m,'');
+function enGrupoYDia(o){return (grupo==='todas'||grupoDe(o)===grupo)&&(!soloHoy||o.fecha===ultimaFecha());}
 function cuenta(){
-  const c={revisar:0,si:0,no:0,todas:datos.length};
-  datos.forEach(o=>{if(o.estado==='si')c.si++;else if(o.estado==='no')c.no++;else c.revisar++;});
+  const base=datos.filter(enGrupoYDia);
+  const c={revisar:0,si:0,no:0,todas:base.length};
+  base.forEach(o=>{if(o.estado==='si')c.si++;else if(o.estado==='no')c.no++;else c.revisar++;});
   Object.keys(c).forEach(k=>document.getElementById('n-'+k).textContent='('+c[k]+')');
+  const g={todas:0,contratacion:0,medio:0,vocera:0,canje:0};
+  datos.filter(o=>(!soloHoy||o.fecha===ultimaFecha())&&o.estado!=='no').forEach(o=>{g.todas++;g[grupoDe(o)]++;});
+  Object.keys(g).forEach(k=>document.getElementById('g-'+k).textContent='('+g[k]+')');
 }
 function filas(txt,sep){return '<div class="ejec">'+String(txt).split(sep).map(x=>{const i=x.indexOf(':');return '<div>'+(i>0&&i<40?'<b>'+esc(x.slice(0,i))+'</b>'+esc(x.slice(i+1)):esc(x))+'</div>';}).join('')+'</div>';}
 function pinta(){
   cuenta();
-  const vis=datos.filter(o=>filtro==='todas'||(filtro==='revisar'?(o.estado!=='si'&&o.estado!=='no'):o.estado===filtro));
+  const vis=datos.filter(o=>enGrupoYDia(o)&&(filtro==='todas'||(filtro==='revisar'?(o.estado!=='si'&&o.estado!=='no'):o.estado===filtro)));
   const L=document.getElementById('lista');
-  if(!vis.length){L.innerHTML='<div class="vacio"><span class="s">'+(filtro==='revisar'?'Todo revisado por hoy':'Nada por aquí todavía')+'</span>'+(filtro==='revisar'?'Mañana a las 7 a. m. llegan oportunidades nuevas.':'')+'</div>';return;}
+  if(!vis.length){L.innerHTML='<div class="vacio"><span class="s">'+(filtro==='revisar'?'Nada por revisar aquí':'Nada por aquí todavía')+'</span>'+(filtro==='revisar'?'Mañana a las 7 a. m. llegan oportunidades nuevas.':'')+'</div>';return;}
   L.innerHTML=vis.map(o=>{
-    const est=o.estado||'nuevo';
+    const est=o.estado||'nuevo', g=grupoDe(o);
+    const sec2={medio:'Lo que podés proponer',canje:'Lo que podés ofrecer',vocera:'En qué podemos aportar',contratacion:'En qué podemos aportar'}[g];
     return '<article class="card '+est+'" data-id="'+esc(o.opp_id)+'">'+
       '<div class="top">'+(est==='nuevo'?'<span class="pill nuevo">Nueva</span>':'')+(o.tipo?'<span class="pill">'+esc(o.tipo)+'</span>':'')+(o.categoria?'<span class="pill c">'+esc(o.categoria)+'</span>':'')+'</div>'+
       '<h2>'+esc(o.titulo)+'</h2>'+
       '<div class="org">'+esc(o.organizacion)+(o.pais?' · '+esc(o.pais):'')+'</div>'+
-      '<div class="datos">'+(o.fecha_limite?'<span><b>Cierra</b>'+fechaBonita(o.fecha_limite)+'</span>':'')+(o.monto?'<span><b>Monto</b>'+esc(o.monto)+'</span>':'')+'<span><b>Encaje</b>'+esc(o.puntaje)+'/10</span><span><b>Encontrada</b>'+fechaBonita(o.fecha)+'</span></div>'+
-      '<div class="sec"><span class="n">1</span>La solicitud<small>lo que pide la organización</small></div>'+
+      '<div class="datos">'+(o.fecha_limite?'<span><b>'+(g==='contratacion'?'Cierra':'Fecha')+'</b>'+fechaBonita(o.fecha_limite)+'</span>':'')+(o.monto&&!/^no (especificado|indica)/i.test(o.monto)?'<span><b>Monto</b>'+esc(o.monto)+'</span>':'')+'<span><b>Encaje</b>'+esc(o.puntaje)+'/10</span><span><b>Encontrada</b>'+fechaBonita(o.fecha)+'</span></div>'+
+      '<div class="sec"><span class="n">1</span>La solicitud<small>'+(g==='medio'?'qué hace el medio':g==='canje'?'qué hace la marca':'lo que pide la organización')+'</small></div>'+
       (o.resumen?'<div class="bloque"><div class="l">De qué se trata</div>'+esc(o.resumen)+'</div>':'')+
       (o.solicitud?filas(o.solicitud,' | '):((o.resumen_ejecutivo?filas(o.resumen_ejecutivo,' · '):'')+(o.requisitos?'<div class="bloque"><div class="l">Qué piden</div>'+esc(o.requisitos)+'</div>':'')))+
-      '<a class="ver" href="'+esc(o.link)+'" target="_blank" rel="noopener">Ver la convocatoria original ↗</a>'+
-      '<div class="sec"><span class="n">2</span>En qué podemos aportar<small>lo que Fabiola les ofrece</small></div>'+
+      (o.contacto&&!/^no (especificado|indica)/i.test(o.contacto)?'<div class="contacto"><b>A quién escribir</b>'+esc(o.contacto)+'</div>':'')+
+      '<a class="ver" href="'+esc(o.link)+'" target="_blank" rel="noopener">Ver la fuente original ↗</a>'+
+      '<div class="sec"><span class="n">2</span>'+sec2+'<small>lo que Fabiola les ofrece</small></div>'+
       (o.temas?'<ul class="temas">'+String(o.temas).split(' | ').map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+
       (o.por_que?'<div class="bloque"><div class="l">Por qué te sirve</div>'+esc(o.por_que)+'</div>':'')+
       (o.que_hacer?'<div class="bloque"><div class="l">Siguiente paso</div>'+esc(o.que_hacer)+'</div>':'')+
-      '<button class="charla-b'+(o.tiene_propuesta?' lista':'')+'" data-charla="1">'+(o.tiene_propuesta?'Ver la charla armada':'Armar la charla')+'</button>'+
+      '<div class="acciones"><button class="carta-b'+(o.tiene_carta?' lista':'')+'" data-carta="1">'+(o.tiene_carta?'✉️ Ver la carta':'✉️ Redactar la carta')+'</button>'+
+      (g==='contratacion'||g==='vocera'?'<button class="charla-b'+(o.tiene_propuesta?' lista':'')+'" data-charla="1">'+(o.tiene_propuesta?'Ver la charla armada':'Armar la charla')+'</button>':'')+'</div>'+
       '<div class="votos"><button class="b-si'+(est==='si'?' on':'')+'" data-v="si">Sí, me interesa</button><button class="b-tv'+(est==='tal_vez'?' on':'')+'" data-v="tal_vez">Tal vez</button><button class="b-no'+(est==='no'?' on':'')+'" data-v="no">No me interesa</button></div>'+
       '<div class="motivo"><div class="chips">'+MOTIVOS.map(m=>'<button type="button">'+esc(m)+'</button>').join('')+'</div>'+
       '<textarea placeholder="¿Algo más? (opcional)">'+esc(o.motivo)+'</textarea><button class="guardar">Guardar</button></div>'+
@@ -167,15 +216,14 @@ function pinta(){
 async function votar(card,estado,motivo){
   const id=card.dataset.id, st=card.querySelector('.estado');
   st.style.color='var(--gris)'; st.textContent='Guardando…';
-  try{
-    const r=await api({accion:'votar',opp_id:id,estado,motivo:motivo||''});
-    datos=r.oportunidades||datos; pinta();
-  }catch(e){st.style.color='var(--no)';st.textContent='No se pudo guardar. Revisá la conexión e intentá de nuevo.';}
+  try{const r=await api({accion:'votar',opp_id:id,estado,motivo:motivo||''});datos=r.oportunidades||datos;pinta();}
+  catch(e){st.style.color='var(--no)';st.textContent='No se pudo guardar. Revisá la conexión e intentá de nuevo.';}
 }
 document.getElementById('lista').addEventListener('click',e=>{
   const card=e.target.closest('.card'); if(!card) return;
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.charla){abrirCharla(card.dataset.id,false);return;}
+  if(b.dataset.carta){abrirCarta({opp_id:card.dataset.id,tipo:'auto'});return;}
   const mot=card.querySelector('.motivo');
   if(b.dataset.v){
     card.dataset.voto=b.dataset.v;
@@ -195,23 +243,36 @@ document.getElementById('lista').addEventListener('click',e=>{
 });
 document.getElementById('filtros').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.hoy){soloHoy=!soloHoy;b.setAttribute('aria-pressed',soloHoy);pinta();return;}
   filtro=b.dataset.f;
-  document.querySelectorAll('#filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#filtros button[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  pinta();
+});
+document.getElementById('grupos').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  grupo=b.dataset.g;
+  document.querySelectorAll('#grupos button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   pinta();
 });
 api({accion:'listar'}).then(r=>{datos=r.oportunidades||[];pinta();}).catch(()=>{document.getElementById('lista').innerHTML='<div class="vacio"><span class="s">No se pudo cargar</span>Probá recargar la página en un momento.</div>';});
 
-const API_CHARLA='https://n8n-unonueve-n8n.i5i6e4.easypanel.host/webhook/oportunidades-fabiola-charla';
-const P=document.getElementById('panel'), H=document.getElementById('p-hoja');
-let charlaId='', charlaTxt='';
+/* ---------- Panel ---------- */
+const P=document.getElementById('panel'), H=document.getElementById('p-hoja'), ACC=document.getElementById('p-acc');
+let textoPanel='';
 const arr=x=>Array.isArray(x)?x:(x?[x]:[]);
 const lista=(x,tag)=>{const a=arr(x).filter(Boolean);return a.length?'<'+(tag||'ul')+'>'+a.map(i=>'<li>'+esc(i)+'</li>').join('')+'</'+(tag||'ul')+'>':''};
 const par=(l,v)=>v?'<h5>'+esc(l)+'</h5><div>'+esc(v)+'</div>':'';
+function abrir(){P.classList.add('abierto');document.body.style.overflow='hidden';P.scrollTop=0;}
+function cerrar(){P.classList.remove('abierto');document.body.style.overflow='';}
+function botones(lista){ACC.innerHTML='';lista.concat([['Cerrar ✕',cerrar,'x']]).forEach(([t,f,c])=>{const b=document.createElement('button');b.textContent=t;if(c)b.className=c;b.onclick=e=>f(e,b);ACC.appendChild(b);});}
+async function copiar(txt,b,etq){try{await navigator.clipboard.writeText(txt);const o=b.textContent;b.textContent=etq||'¡Copiado!';setTimeout(()=>b.textContent=o,1800);}catch(_){alert('No se pudo copiar. Seleccioná el texto y copialo a mano.');}}
+P.addEventListener('click',e=>{if(e.target===P)cerrar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();});
+
+/* Charla */
+let charlaId='';
 function pintaCharla(p,o){
-  const f=p.formato||{};
-  const ag=arr((p.durante||{}).agenda);
-  const ind=arr(p.indicadores);
-  const inv=p.inversion_sugerida||{};
+  const f=p.formato||{}, ag=arr((p.durante||{}).agenda), ind=arr(p.indicadores), inv=p.inversion_sugerida||{};
   let t='<div class="cab"><div class="k">Propuesta de charla · '+esc(o.organizacion||'')+'</div><h3>'+esc(p.titulo_charla)+'</h3>'+(p.subtitulo?'<p>'+esc(p.subtitulo)+'</p>':'')+
     '<div class="fm">'+[f.duracion,f.modalidad,f.participantes,f.sesiones].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div><div class="cuerpo">';
   t+='<h4><small>Primero</small>La solicitud: lo que pide '+esc(o.organizacion||'la organización')+'</h4>'+(o.solicitud?filas(o.solicitud,' | '):(o.resumen_ejecutivo?filas(o.resumen_ejecutivo,' · '):'<div>'+esc(o.requisitos||o.resumen||'')+'</div>'))+(o.link?'<div class="nota">Fuente: '+esc(o.link)+'</div>':'');
@@ -234,27 +295,75 @@ function pintaCharla(p,o){
   if(arr(p.preguntas_para_el_cliente).length) t+='<h4>Preguntas para el cliente</h4>'+lista(p.preguntas_para_el_cliente);
   t+=par('Siguiente paso',p.siguiente_paso);
   t+='<p class="nota" style="margin-top:22px">Borrador preparado para Fabiola Murillo · revisalo y ajustalo antes de enviarlo.</p></div>';
-  H.innerHTML=t;
-  charlaTxt=H.innerText;
+  H.innerHTML=t; textoPanel=H.innerText;
 }
 async function abrirCharla(id,rehacer,nota){
   charlaId=id; const o=datos.find(x=>x.opp_id===id)||{};
-  P.classList.add('abierto'); document.body.style.overflow='hidden';
+  botones([['Copiar texto',(e,b)=>copiar(textoPanel,b)],['Imprimir o guardar PDF',()=>window.print()],['Rehacer',()=>{const n=prompt('¿Qué querés que cambie? (por ejemplo: más corta, para 200 personas, virtual, más ejercicios). Podés dejarlo vacío.','');if(n!==null)abrirCharla(charlaId,true,n);}]]);
+  abrir();
   H.innerHTML='<div class="cargando"><span class="s">'+(o.tiene_propuesta&&!rehacer?'Abriendo la charla…':'Armando la charla…')+'</span>'+(o.tiene_propuesta&&!rehacer?'':'Tarda como un minuto. No cierres esta ventana.')+'</div>';
   try{
-    const r=await fetch(API_CHARLA,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(JSON.stringify({opp_id:id,rehacer:!!rehacer,nota:nota||''}))});
-    const j=await r.json();
+    const j=await post(API_CHARLA,{opp_id:id,rehacer:!!rehacer,nota:nota||''});
     if(!j.ok||!j.propuesta) throw new Error(j.error||'sin propuesta');
     o.tiene_propuesta=true; pinta(); pintaCharla(j.propuesta,o);
   }catch(e){H.innerHTML='<div class="cargando"><span class="s">No se pudo armar ahora</span>'+esc(e.message||'')+' Probá de nuevo en un momento.</div>';}
 }
-function cerrar(){P.classList.remove('abierto');document.body.style.overflow='';}
-document.getElementById('p-cerrar').onclick=cerrar;
-P.addEventListener('click',e=>{if(e.target===P)cerrar();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();});
-document.getElementById('p-imprimir').onclick=()=>window.print();
-document.getElementById('p-copiar').onclick=async e=>{try{await navigator.clipboard.writeText(charlaTxt);e.target.textContent='¡Copiado!';setTimeout(()=>e.target.textContent='Copiar texto',1800);}catch(_){}};
-document.getElementById('p-rehacer').onclick=()=>{const n=prompt('¿Qué querés que cambie? (por ejemplo: más corta, para 200 personas, virtual, más ejercicios). Podés dejarlo vacío.','');if(n===null)return;abrirCharla(charlaId,true,n);};
+
+/* Carta */
+let pedidoCarta=null, cartaActual=null;
+const correoDe=s=>{const m=/[\w.+-]+@[\w-]+\.[\w.-]+/.exec(s||'');return m?m[0]:'';};
+const telDe=s=>{const m=/(\+?\d[\d\s-]{7,}\d)/.exec(s||'');if(!m)return '';let d=m[1].replace(/\D/g,'');if(d.length===8)d='506'+d;return d.length>=10?d:'';};
+function pintaCarta(c,o,fecha){
+  cartaActual=c;
+  const para=c.para||{}, tipo=c.tipo_carta||pedidoCarta.tipo;
+  const contacto=para.contacto||o.contacto||'';
+  let t='<div class="cab"><div class="k">Carta · '+esc(NOMBRE_TIPO[tipo]||'')+'</div><h3>'+esc(o.organizacion||para.destinatario||'')+'</h3>'+(o.titulo?'<p>'+esc(o.titulo)+'</p>':'')+
+    '<div class="tipos">'+Object.keys(NOMBRE_TIPO).map(k=>'<button data-tipo="'+k+'" class="'+(k===tipo?'on':'')+'">'+esc(NOMBRE_TIPO[k])+'</button>').join('')+'</div></div><div class="cuerpo">';
+  t+='<h4><small>Para</small>A quién va</h4><div class="para"><b>Destinatario</b><span>'+esc(para.destinatario||'')+'</span><b>Canal</b><span>'+esc(para.canal||'')+'</span><b>Contacto</b><span>'+esc(contacto||'Buscalo en la fuente')+'</span>'+(o.link?'<b>Fuente</b><span><a href="'+esc(o.link)+'" target="_blank" rel="noopener">'+esc(o.link)+'</a></span>':'')+'</div>';
+  if(arr(c.revisar_antes).length) t+='<h4><small>Antes de enviar</small>Revisá esto</h4><div class="aviso">'+lista(c.revisar_antes)+'</div>';
+  t+='<h4><small>Asunto</small>'+esc(c.asunto||'')+'</h4><div class="carta" id="txt-carta">'+esc(c.carta||'')+'</div>';
+  if(c.version_corta) t+='<h4><small>Para WhatsApp, mensaje directo o formulario</small>Versión corta</h4><div class="corto">'+esc(c.version_corta)+'</div>';
+  if(arr(c.propuesta).length) t+='<h4>Lo que se propone</h4>'+lista(c.propuesta);
+  if(arr(c.adjuntos).length) t+='<h4>Qué adjuntar</h4>'+lista(c.adjuntos);
+  if(c.seguimiento) t+='<h4><small>Si no responden en 5 días hábiles</small>Mensaje de seguimiento</h4><div class="corto">'+esc(c.seguimiento)+'</div>';
+  t+=par('Siguiente paso',c.siguiente_paso);
+  t+='<p class="nota" style="margin-top:22px">Borrador para Fabiola Murillo'+(fecha?' · '+esc(fecha):'')+' · revisalo y ajustalo antes de enviarlo. Nada se envía solo.</p></div>';
+  H.innerHTML=t;
+  H.querySelectorAll('.tipos button').forEach(b=>b.onclick=()=>{if(b.dataset.tipo!==tipo)abrirCarta(Object.assign({},pedidoCarta,{tipo:b.dataset.tipo,rehacer:true}));});
+  const correo=correoDe(contacto), tel=telDe(contacto);
+  const acc=[['Copiar carta',(e,b)=>copiar((c.asunto?'Asunto: '+c.asunto+'\n\n':'')+c.carta,b)]];
+  if(correo) acc.push(['Abrir en el correo',()=>{location.href='mailto:'+correo+'?subject='+encodeURIComponent(c.asunto||'')+'&body='+encodeURIComponent(c.carta||'');}]);
+  if(c.version_corta) acc.push(['Copiar para WhatsApp',(e,b)=>copiar(c.version_corta,b)]);
+  if(tel&&c.version_corta) acc.push(['Abrir WhatsApp',()=>window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(c.version_corta),'_blank','noopener')]);
+  acc.push(['Rehacer con una nota',()=>{const n=prompt('¿Qué querés que cambie? (por ejemplo: más corta, más formal, mencioná VOCES, en inglés, para el productor Juan Pérez). Podés dejarlo vacío.','');if(n!==null)abrirCarta(Object.assign({},pedidoCarta,{tipo:tipo,rehacer:true,nota:n}));}]);
+  acc.push(['Imprimir o PDF',()=>window.print()]);
+  botones(acc);
+}
+async function abrirCarta(ped){
+  pedidoCarta=ped;
+  const o=ped.opp_id?(datos.find(x=>x.opp_id===ped.opp_id)||{}):{organizacion:ped.organizacion,contacto:ped.contacto};
+  if(ped.opp_id&&ped.tipo==='auto'&&!o.tiene_carta) ped.tipo=TIPO_CARTA[grupoDe(o)];
+  botones([]); abrir();
+  const ya=o.tiene_carta&&!ped.rehacer;
+  H.innerHTML='<div class="cargando"><span class="s">'+(ya?'Abriendo la carta…':'Redactando la carta…')+'</span>'+(ya?'':'Tarda unos 30 segundos. No cierres esta ventana.')+'</div>';
+  try{
+    const j=await post(API_CARTA,ped);
+    if(!j.ok||!j.carta) throw new Error(j.error||'sin carta');
+    if(ped.opp_id){o.tiene_carta=true;pinta();}
+    pintaCarta(j.carta,o,j.carta_fecha);
+  }catch(e){H.innerHTML='<div class="cargando"><span class="s">No se pudo redactar ahora</span>'+esc(e.message||'')+' Probá de nuevo en un momento.</div>';}
+}
+function cartaLibre(){
+  botones([]); abrir();
+  H.innerHTML='<div class="cab"><div class="k">Carta libre</div><h3>Escribile a quien vos querás</h3><p>Un medio, una marca o una empresa que no salió en la búsqueda. Contanos lo que sepás y te armamos la carta.</p></div><div class="cuerpo"><form class="libre" id="f-libre">'+
+    '<div><label>¿A quién va? (medio, marca o empresa)<input name="organizacion" required placeholder="Ej.: Programa «Buenos días» de Teletica, Toyota Costa Rica, Banco Nacional…"></label></div>'+
+    '<div><label>Tipo de carta<select name="tipo">'+Object.keys(NOMBRE_TIPO).map(k=>'<option value="'+k+'"'+(k==='medio'?' selected':'')+'>'+esc(NOMBRE_TIPO[k])+'</option>').join('')+'</select></label></div>'+
+    '<div><label>Contacto (opcional)<input name="contacto" placeholder="correo, teléfono o nombre de la persona"></label></div>'+
+    '<div><label>¿Qué sabemos o qué querés proponer? (opcional)<textarea name="contexto" placeholder="Ej.: tienen un segmento de mujeres líderes los martes; quiero proponer una entrevista para el 8 de marzo. / Me gustaría un canje de 3 meses con su línea de ropa ejecutiva."></textarea></label></div>'+
+    '<button class="guardar" type="submit">Redactar la carta</button></form></div>';
+  document.getElementById('f-libre').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);abrirCarta({organizacion:f.get('organizacion'),tipo:f.get('tipo'),contacto:f.get('contacto'),contexto:f.get('contexto')});};
+}
+document.getElementById('b-libre').onclick=cartaLibre;
 </script>
 </body>
 </html>
