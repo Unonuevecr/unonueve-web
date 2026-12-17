@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leandro Jiménez · Conferencista, autor y empresario</title>
+<meta name="description" content="Hoja de presentación de Leandro Jiménez: conferencista, autor de «Despierta» e «Imparable» y gerente general de Volcano 506. Charlas, capacitaciones y entrevistas.">
+<style>
+@font-face{font-family:Brice;src:url(../fuentes/Brice-Black-Semi-Expanded.otf);font-display:swap}
+@font-face{font-family:AgrandirW;src:url(../fuentes/Agrandir-WideLight.otf);font-display:swap}
+@font-face{font-family:AgrandirH;src:url(../fuentes/Agrandir-GrandHeavy.otf);font-display:swap}
+:root{--noche:#070B1C;--noche2:#0F1633;--oro1:#F7E0A0;--oro:#E6B24E;--oro3:#B9832A;--crema:#F2ECDD;--tinta:#1B1F2E;--gris:#5A5F70}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#d9d4c6;font:400 15px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--tinta)}
+.hoja{width:216mm;min-height:279mm;margin:24px auto;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+/* ---------- portada ---------- */
+.p1{background:var(--noche);color:var(--crema);display:grid;grid-template-columns:1fr 92mm;grid-template-rows:auto 1fr auto}
+.p1 .foto{grid-column:2;grid-row:1/4;position:relative;background:#000}
+.p1 .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.p1 .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--noche) 0%,rgba(7,11,28,0) 28%)}
+.p1 .cab{padding:16mm 0 0 14mm;display:flex;align-items:center;gap:6mm}
+.p1 .cab img{height:17mm}
+.p1 .centro{padding:0 6mm 0 14mm;align-self:center}
+.eti{font:400 9.5px/1 AgrandirW,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--oro)}
+.p1 h1{font:900 46px/.95 Brice,serif;color:#fff;margin:5mm 0 3mm;letter-spacing:-.01em}
+.p1 h1 span{display:block;color:var(--oro)}
+.p1 .rol{font:400 12.5px/1.45 AgrandirW,sans-serif;letter-spacing:.06em;color:var(--oro1)}
+.p1 .frase{margin:9mm 0 0;padding-left:5mm;border-left:2px solid var(--oro);font:900 19px/1.25 Brice,serif;color:#fff}
+.p1 .frase small{display:block;font:400 10px/1 AgrandirW,sans-serif;letter-spacing:.2em;color:var(--oro);margin-top:3mm;text-transform:uppercase}
+.p1 .bio{margin-top:8mm;font-size:13.2px;line-height:1.6;color:#E6E1D2;max-width:98mm}
+.p1 .bio b{color:#fff}
+.sellos{display:flex;flex-wrap:wrap;gap:2mm;margin-top:7mm;max-width:100mm}
+.sellos span{font:400 8.8px/1 AgrandirW,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--noche);background:var(--oro1);border-radius:99px;padding:2.2mm 3.2mm}
+.p1 .pie{padding:0 6mm 13mm 14mm;display:flex;gap:6mm;align-items:flex-end}
+.p1 .pie .libro{width:25mm;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.p1 .pie .txt{font:400 10px/1.5 AgrandirW,sans-serif;letter-spacing:.05em;color:var(--oro1)}
+.p1 .pie .txt b{display:block;font:900 14px/1.2 Brice,serif;color:#fff;letter-spacing:0;margin-bottom:1mm}
+/* ---------- página 2 ---------- */
+.p2{background:var(--crema);padding:11mm 14mm 9mm}
+.p2 .cab2{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--oro3);padding-bottom:4mm;margin-bottom:5mm}
+.p2 .cab2 b{font:900 20px/1 Brice,serif;color:var(--noche)}
+.p2 .cab2 span{font:400 9px/1 AgrandirW,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--oro3)}
+h2{font:900 15.5px/1.15 Brice,serif;color:var(--noche);margin:0 0 3mm}
+h2 i{font-style:normal;color:var(--oro3)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.charla{background:#fff;border-radius:3mm;padding:4.5mm 5mm;border-top:3px solid var(--oro)}
+.charla .n{font:400 8.5px/1 AgrandirW,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--oro3)}
+.charla h3{font:900 21px/1 Brice,serif;color:var(--noche);margin:2mm 0 2mm}
+.charla p{font-size:11.4px;line-height:1.5;color:var(--gris)}
+.bloque{margin-top:4.5mm}
+.publicos{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.publicos div{background:var(--noche);color:var(--crema);border-radius:3mm;padding:3mm 3.6mm}
+.publicos b{display:block;font:900 12.5px/1.15 Brice,serif;color:var(--oro1);margin-bottom:1.5mm}
+.publicos span{font-size:10.6px;line-height:1.45;color:#D9D4C6;display:block}
+.temas{counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:2mm 7mm}
+.temas li{list-style:none;counter-increment:t;font-size:11.8px;line-height:1.45;padding-left:8mm;position:relative}
+.temas li:before{content:counter(t);position:absolute;left:0;top:-.5mm;font:900 15px/1 Brice,serif;color:var(--oro3)}
+.temas li b{color:var(--noche)}
+.formatos{display:flex;flex-wrap:wrap;gap:2mm}
+.formatos span{font-size:10.5px;border:1px solid var(--oro3);color:var(--noche);border-radius:99px;padding:1.2mm 2.8mm}
+.ahora{display:grid;grid-template-columns:24mm 1fr;gap:5mm;align-items:center;background:#fff;border-radius:3mm;padding:3mm 5mm}
+.ahora img{width:100%;border-radius:2mm;display:block}
+.ahora p{font-size:11.8px;line-height:1.5}
+.ahora b{color:var(--noche)}
+.contacto{margin-top:4.5mm;background:var(--noche);border-radius:3mm;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:3.5mm 6mm;gap:5mm}
+.contacto .logos{display:flex;align-items:center;gap:6mm}
+.contacto .logos img{height:8.5mm}
+.contacto .logos img.v{height:7mm}
+.contacto .datos{text-align:right;font:400 11px/1.7 AgrandirW,sans-serif;letter-spacing:.05em;color:var(--oro1)}
+.contacto .datos b{font:900 17px/1.2 Brice,serif;color:#fff;letter-spacing:0;display:block}
+.descargar{text-align:center;margin:0 auto 30px}
+.descargar a{display:inline-block;font:900 14px/1 Brice,serif;background:var(--noche);color:var(--oro1);text-decoration:none;border-radius:99px;padding:14px 24px}
+@media print{body{background:none}.hoja{margin:0;box-shadow:none;page-break-after:always}.descargar{display:none}@page{size:216mm 279mm;margin:0}}
+@media screen and (max-width:700px){
+ .hoja{width:100%;min-height:0;margin:0;box-shadow:none}
+ .p1{display:block}.p1 .foto{height:110vw}.p1 .foto:after{background:linear-gradient(0deg,var(--noche) 0%,rgba(7,11,28,0) 40%)}
+ .p1 .cab,.p1 .centro,.p1 .pie{padding-left:22px;padding-right:22px}.p1 .cab{padding-top:22px;padding-bottom:18px}
+ .p1 .pie{padding-top:24px;padding-bottom:30px}.p1 h1{font-size:40px}
+ .p2{padding:28px 20px}.dos,.temas{grid-template-columns:1fr}.publicos{grid-template-columns:1fr 1fr}
+ .contacto{flex-direction:column;align-items:flex-start}.contacto .datos{text-align:left}
+ .descargar{margin:22px auto 30px}
+}
+</style>
+</head>
+<body>
+
+<section class="hoja p1">
+  <div class="cab"><img src="img/logo-leandro.png" alt="Leandro Jiménez"></div>
+  <div class="centro">
+    <div class="eti">Conferencista · Autor · Empresario</div>
+    <h1>Leandro <span>Jiménez</span></h1>
+    <div class="rol">Charlas, capacitaciones y entrevistas<br>sobre emprender, caer y volver a levantarse.</div>
+    <div class="frase">«Cuando uno despierta, se vuelve imparable.»<small>Leandro Jiménez</small></div>
+    <p class="bio">Leandro perdió su negocio, quedó debiendo y empezó otra vez desde cero. Hoy es <b>gerente general de Volcano 506</b>, empresa costarricense que fabrica productos de limpieza, y <b>autor de «Despierta» e «Imparable»</b>, que presentó con sala llena en el Auditorio Casa Pasión. Habla desde la experiencia, no desde la teoría: lo que cuenta en la tarima lo vivió primero en su propio negocio.</p>
+    <div class="sellos">
+      <span>Autor de 2 libros</span><span>Gerente general · Volcano 506</span><span>Charlas a la medida</span><span>Laboratorio Imparable 2027</span>
+    </div>
+  </div>
+  <div class="pie">
+    <img class="libro" src="img/libro-despierta.png" alt="Libro Despierta">
+    <img class="libro" src="img/libro-imparable.png" alt="Libro Imparable">
+    <div class="txt"><b>Sus libros</b>«Despierta» · cuando el dolor se vuelve llamado.<br>«Imparable» (2026) · el poder de creer, resistir<br>y prosperar con propósito. 12 capítulos, 264 páginas.</div>
+  </div>
+  <div class="foto"><img src="img/tarima-3.jpg" alt="Leandro Jiménez en tarima"></div>
+</section>
+
+<section class="hoja p2">
+  <div class="cab2"><b>Leandro Jiménez</b><span>Charlas · capacitaciones · medios</span></div>
+
+  <div class="dos">
+    <div class="charla"><div class="n">Charla 1 · Para emprendedores</div><h3>Imparable</h3>
+      <p>Para quien trabaja todos los días y siente que su negocio no avanza. De la caída al orden: decidir antes de tener ganas, una meta real y una ideal, y mejorar un proceso a la vez.</p></div>
+    <div class="charla"><div class="n">Charla 2 · Motivacional</div><h3>Despierta</h3>
+      <p>Sí se pueden lograr los sueños. Pasar de la intención al movimiento, enfrentar la adversidad («te va a tocar un gigante») y volver a creer en uno mismo después de perderlo todo.</p></div>
+  </div>
+
+  <div class="bloque">
+    <h2>Para quién <i>· cada charla se arma a la medida del grupo</i></h2>
+    <div class="publicos">
+      <div><b>Instituciones públicas</b><span>INAMU y programas para mujeres emprendedoras, ministerios y su capacitación anual.</span></div>
+      <div><b>Municipalidades</b><span>Oficinas de la mujer, de juventud y de emprendimiento; ferias, semanas cívicas y programas de empleo.</span></div>
+      <div><b>Centros educativos</b><span>Colegios académicos y técnicos, escuelas y universidades: propósito, disciplina y no rendirse.</span></div>
+      <div><b>Empresas</b><span>Inicio de año, convenciones, equipos de venta y dueños que quieren que su gente camine con ellos.</span></div>
+      <div><b>Cámaras y cooperativas</b><span>Asambleas, foros de emprendimiento y encuentros de asociados.</span></div>
+      <div><b>Iglesias y comunidades</b><span>Encuentros de hombres, de jóvenes y de familias que vienen de una caída.</span></div>
+    </div>
+  </div>
+
+  <div class="bloque">
+    <h2>Temas para radio, televisión y podcast</h2>
+    <ol class="temas">
+      <li><b>Quebrar y volver a empezar.</b> Qué se aprende cuando el negocio se cae y quedan las deudas.</li>
+      <li><b>La disciplina le gana a la motivación.</b> Por qué no hace falta tener ganas para hacer lo que toca.</li>
+      <li><b>La meta real y la meta ideal.</b> Cómo plantear el 2027 sin metas que no mueven ni metas que quiebran.</li>
+      <li><b>El empresario no carga solo el plan.</b> Sentarse con las personas de peso de su negocio.</li>
+      <li><b>Mejorar un proceso, no hacer promesas.</b> Lo que de verdad cambia una empresa en enero.</li>
+      <li><b>Jóvenes: el sueño que dejaste botado no se murió.</b> Para programas juveniles y educativos.</li>
+    </ol>
+  </div>
+
+  <div class="bloque">
+    <h2>Formatos</h2>
+    <div class="formatos"><span>Conferencia (45–60 min)</span><span>Charla corta (20–30 min)</span><span>Taller práctico</span><span>Panel o conversatorio</span><span>Presencial en Costa Rica · virtual para Latinoamérica</span></div>
+  </div>
+
+  <div class="bloque">
+    <h2>En qué está hoy</h2>
+    <div class="ahora" style="grid-template-columns:1fr">
+      <p><b>Laboratorio Imparable 2027:</b> seis encuentros virtuales y gratuitos para emprendedores; el primero, el <b>miércoles 20 de enero de 2027, 7:00 p. m.</b> Publica cada semana sobre disciplina, metas y cómo levantar un negocio.</p></div>
+  </div>
+
+  <div class="contacto">
+    <div class="logos"><img src="img/logo-leandro.png" alt="Leandro Jiménez"><img src="img/logo-imparable.png" alt="Imparable"><img class="v" src="img/logo-volcano.png" alt="Volcano 506"></div>
+    <div class="datos"><b>Cotizar una charla o una entrevista</b>WhatsApp 7195-7310 · leandrojimenez.com<br>Instagram @leandrojimenezcr</div>
+  </div>
+</section>
+
+<div class="descargar"><a href="leandro-jimenez-hoja-de-vida.pdf" download>⬇ Descargar en PDF</a></div>
+</body>
+</html>
