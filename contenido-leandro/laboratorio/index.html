@@ -104,6 +104,19 @@ form .btn[disabled]{opacity:.6;cursor:wait}
 .ok .btn{width:auto;margin:6px 4px 0}
 .ok .btn.sec{color:var(--noche)}
 .priv{font-size:12.5px;color:#8A8F9C;margin-top:14px;text-align:center}
+.pdfs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pdfs .btn{padding:14px 20px;font-size:12.5px}
+.btn.sec2{background:transparent;color:var(--noche);box-shadow:inset 0 0 0 1.5px var(--oro3)}
+.enc .pre{margin-top:14px;align-self:flex-start;font:400 12px/1 AgrandirH,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--oro1);text-decoration:none;border-bottom:1px solid var(--oro);padding-bottom:4px;position:relative;z-index:2}
+.enc.cerrado:hover{opacity:.85}
+form.prelab{position:static;margin-top:26px;color:var(--tinta)}
+.chk{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 4px}
+.chk .c{display:flex;gap:10px;align-items:flex-start;margin:0;background:#FAF8F2;border:1.5px solid #E2DBC8;border-radius:12px;padding:12px;cursor:pointer;text-transform:none;letter-spacing:0;font:400 13px/1.35 -apple-system,Arial,sans-serif;color:var(--gris)}
+.chk .c input{width:18px;height:18px;accent-color:#B9832A;flex:none;margin-top:2px}
+.chk .c b{display:block;color:var(--noche);font-size:13.5px;margin-bottom:2px}
+.fila3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+form.prelab .btn{width:auto;padding:17px 34px}
+@media (max-width:900px){.chk{grid-template-columns:1fr 1fr}.fila3{grid-template-columns:1fr}form.prelab .btn{width:100%}}
 /* taller pagado */
 .taller{background:radial-gradient(1200px 500px at 85% 0%,rgba(230,178,78,.18),transparent 60%),var(--noche)}
 .precio{display:flex;align-items:baseline;gap:12px;margin:20px 0 6px}
@@ -161,7 +174,7 @@ footer a{color:var(--oro1);text-decoration:none}
     <div class="datos"><span>6 encuentros</span><span>Virtual en vivo</span><span>Gratuito</span><span>Miércoles 7:00 p. m.</span></div>
     <div class="acc">
       <a class="btn" href="#inscripcion">Inscribirme al Laboratorio 01</a>
-      <a class="btn sec" href="programa-laboratorio-01.pdf" download>Descargar el programa (PDF)</a>
+      <a class="btn sec" href="guia-laboratorio-01.pdf" download>Descargar la guía (PDF)</a>
     </div>
   </div>
 </header>
@@ -171,9 +184,31 @@ footer a{color:var(--oro1);text-decoration:none}
     <div class="titulo">
       <div class="eti">Los seis encuentros</div>
       <h2>Un año para <em>volver a creer</em> y construir</h2>
-      <p>Cada encuentro dura 75 minutos: una historia real, tres ideas, un ejercicio en vivo, preguntas y un siguiente paso concreto. Las inscripciones se abren de una en una: hoy está abierta la del Laboratorio 01.</p>
+      <p>Cada encuentro dura 75 minutos: una historia real, tres ideas, un ejercicio en vivo, preguntas y un siguiente paso concreto. La inscripción del Laboratorio 01 ya está abierta. Para los demás puede preregistrarse desde hoy y le avisamos de primero cuando se abra cada uno.</p>
     </div>
     <div class="grid6" id="grid"></div>
+    <form id="f-prelab" class="prelab" novalidate>
+      <div class="campos">
+        <div class="pre-cab"><div><div class="eti" style="color:var(--oro3)">Laboratorios 02 al 06 · gratuitos</div><h3>Preregístrese a los próximos</h3>
+        <p class="sub">Marque los que le interesan. Le avisamos por WhatsApp apenas se abra la inscripción de cada uno.</p></div></div>
+        <input type="hidden" name="tipo" value="prelab">
+        <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="chk" id="chk"></div>
+        <div class="fila3">
+          <div><label for="n3">Nombre completo</label><input id="n3" name="nombre" autocomplete="name" required></div>
+          <div><label for="w3">WhatsApp</label><input id="w3" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="8888 8888" required></div>
+          <div><label for="c3">Correo <small>(opcional)</small></label><input id="c3" name="correo" type="email" autocomplete="email"></div>
+        </div>
+        <button class="btn" type="submit">Preregistrarme</button>
+        <div class="err"></div>
+      </div>
+      <div class="ok">
+        <div class="sello"><svg width="38" height="38" viewBox="0 0 20 20"><path d="M5 10.5l3 3 7-7" fill="none" stroke="#070B1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>¡Quedó preregistrado!</h3>
+        <p>Le avisamos por WhatsApp cuando se abra la inscripción de los Laboratorios que marcó. Mientras tanto, el primero ya está abierto.</p>
+        <a class="btn" href="#inscripcion">Inscribirme al Laboratorio 01</a>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -198,23 +233,24 @@ footer a{color:var(--oro1);text-decoration:none}
         <div class="cajita">
           <h3>De qué vamos a hablar</h3>
           <ul class="agenda">
-            <li><span class="min">0–5</span><span><strong>Bienvenida.</strong> Desde dónde se conecta y una palabra que resuma su 2026.</span></li>
-            <li><span class="min">5–15</span><span><strong>La historia.</strong> El negocio que quebró, las deudas y el día que Leandro dejó de culpar.</span></li>
-            <li><span class="min">15–23</span><span><strong>Idea 1 · El fondo no es su final: es su plataforma.</strong> Culpa contra responsabilidad.</span></li>
-            <li><span class="min">23–31</span><span><strong>Idea 2 · Primero se decide quién es.</strong> La identidad cambia con lo que se hace repetido.</span></li>
-            <li><span class="min">31–40</span><span><strong>Idea 3 · Decidir rápido y pequeño.</strong> «Yo no decidía mal… decidía tarde».</span></li>
-            <li><span class="min">40–58</span><span><strong>Ejercicio en vivo.</strong> Auditoría honesta del 2026 y su decisión 2027, guiados por Leandro.</span></li>
-            <li><span class="min">58–68</span><span><strong>Preguntas.</strong> Leandro responde las preguntas del chat.</span></li>
-            <li><span class="min">68–75</span><span><strong>Cierre.</strong> Compromiso público y entrega del plan a seguir.</span></li>
+            <li><span class="min">0–10</span><span><strong>Presentación e introducción.</strong> Quién es Leandro, por qué este Laboratorio y tres casos de emprendedores: el que cerró su negocio, el que trabaja mucho y no avanza, y el que tiene la idea pero no se atreve. ¿En cuál se ve usted?</span></li>
+            <li><span class="min">10–25</span><span><strong>El fondo no es un final: es una plataforma.</strong> Cómo levantarse después de una caída: separar lo que pasó de quién es usted, cambiar la culpa por responsabilidad y recuperar el enfoque.</span></li>
+            <li><span class="min">25–40</span><span><strong>Primero se decide quién es.</strong> Todo empresario necesita una identidad: qué representa, a quién sirve, cómo decide y qué no negocia. La identidad se construye con lo que se hace todos los días.</span></li>
+            <li><span class="min">40–48</span><span><strong>Enfoque: decidir rápido y pequeño.</strong> La trampa del «después», una prioridad a la vez y la primera acción del lunes.</span></li>
+            <li><span class="min">48–63</span><span><strong>Ejercicio en vivo.</strong> Auditoría honesta del año, su identidad de empresario en una frase y tres acciones con día y hora.</span></li>
+            <li><span class="min">63–72</span><span><strong>Preguntas y casos.</strong> Leandro responde y trabaja casos de los participantes.</span></li>
+            <li><span class="min">72–75</span><span><strong>Cierre.</strong> Compromiso y entrega del plan a seguir.</span></li>
           </ul>
         </div>
         <div class="cajita">
           <h3>Usted se lleva</h3>
           <ul class="lleva">
-            <li>Una auditoría honesta de su 2026: qué pasó, qué decidió y qué aprendió.</li>
-            <li>Su decisión 2027 en una frase: «En 2027 yo soy alguien que…».</li>
-            <li>Tres acciones pequeñas para la primera semana, con día y hora.</li>
+            <li>Claridad sobre el punto en que está y cuál es su siguiente paso.</li>
+            <li>Un método para levantarse después de una caída, sin cargar culpa.</li>
+            <li>Su identidad de empresario escrita en una frase.</li>
+            <li>Tres acciones con día y hora, y su plan a seguir.</li>
           </ul>
+          <div class="pdfs"><a class="btn" href="guia-laboratorio-01.pdf" download>Guía del Laboratorio 01 (PDF)</a><a class="btn sec2" href="programa-laboratorio-01.pdf" download>Programa (PDF)</a></div>
         </div>
         <div class="plan">
           <div class="eti">Al final del encuentro</div>
@@ -344,7 +380,9 @@ const LABS=[
 const CAND='<svg class="candado" viewBox="0 0 24 24" fill="none" stroke="#F7E0A0" stroke-width="1.8"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 document.getElementById('grid').innerHTML=LABS.map(l=>l.abierto
  ?`<div class="enc abierto"><span class="estado">Inscripciones abiertas</span><div class="num">${l.n}</div><h3>${l.nom}</h3><div class="tema">${l.tema}</div><div class="cuando">${l.cuando}<br>Virtual en vivo · Gratuito</div><a class="btn" href="#inscripcion">Inscribirme</a></div>`
- :`<div class="enc cerrado"><span class="estado">Próximamente</span><div class="num">${l.n}</div><h3>${l.nom}</h3><div class="tema">${l.tema}</div><div class="cuando">${l.cuando}<br>Inscripción cerrada por ahora</div>${CAND}</div>`).join('');
+ :`<div class="enc cerrado"><span class="estado">Próximamente</span><div class="num">${l.n}</div><h3>${l.nom}</h3><div class="tema">${l.tema}</div><div class="cuando">${l.cuando}<br>Inscripción aún cerrada</div><a class="pre" href="#f-prelab" data-lab="${l.n}">Preregistrarme →</a>${CAND}</div>`).join('');
+document.getElementById('chk').innerHTML=LABS.filter(l=>!l.abierto).map(l=>`<label class="c"><input type="checkbox" value="${l.n}" checked><span><b>${l.n} · ${l.nom}</b>${l.tema} · ${l.cuando}</span></label>`).join('');
+document.querySelectorAll('a.pre').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('#chk input').forEach(c=>c.checked=c.value===a.dataset.lab);}));
 
 const URL_REG='https://n8n-unonueve-n8n.i5i6e4.easypanel.host/webhook/laboratorio-leandro';
 const q=new URLSearchParams(location.search);
@@ -356,6 +394,7 @@ function preparar(id){
  f.addEventListener('submit',async e=>{
   e.preventDefault();err.style.display='none';
   const d=Object.fromEntries(new FormData(f));d.origen=ORIGEN;
+  if(id==='f-prelab'){d.labs=[...f.querySelectorAll('#chk input:checked')].map(c=>c.value).join(', ');if(!d.labs){err.textContent='Marque al menos un Laboratorio.';err.style.display='block';return;}}
   const wa=(d.whatsapp||'').replace(/\D/g,'');
   let m='';
   if((d.nombre||'').trim().length<3)m='Escriba su nombre completo.';
@@ -373,7 +412,7 @@ function preparar(id){
   finally{b.disabled=false;b.textContent=t;}
  });
 }
-preparar('f-lab1');preparar('f-taller');
+preparar('f-lab1');preparar('f-taller');preparar('f-prelab');
 </script>
 </body>
 </html>
