@@ -128,7 +128,7 @@ function guion(g){
 const HD_BASE="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-octubre-2026/";
 const HD={"2026-10-01": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-02": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-03": {"v": "psicoweb-sab-1-HD.mp4", "p": "psicoweb-sab-1-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:07:25Z"]}, "2026-10-05": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-06": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-07": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-08": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-09": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-10": {"v": "psicoweb-sab-2-HD.mp4", "p": "psicoweb-sab-2-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:07:27Z"]}, "2026-10-12": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-13": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-14": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-15": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-16": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-17": {"v": "psicoweb-sab-3-HD.mp4", "p": "psicoweb-sab-3-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:07:28Z"]}, "2026-10-19": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-20": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-21": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-22": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-23": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-24": {"v": "psicoweb-sab-4-HD.mp4", "p": "psicoweb-sab-4-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:08:08Z"]}, "2026-10-26": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-27": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-28": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-29": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-30": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-31": {"v": "psicoweb-sab-5-HD.mp4", "p": "psicoweb-sab-5-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:08:08Z"]}};
 const ES_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function fcr(iso){try{return new Date(iso).toLocaleString('es-CR',{timeZone:'America/Costa_Rica',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'})}catch(_){return iso}}
+function fcr(iso){try{return new Date(iso).toLocaleString('es-CR',{timeZone:'America/Costa_Rica',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}).replace(/\.$/,'')}catch(_){return iso}}
 function descargas(d,e){
   e=e||{}; const h=HD[d.fecha]||{}; const b=[];
   const url=x=>/^https?:/.test(x)?x:(h.r?h.r:HD_BASE)+x;
@@ -224,7 +224,7 @@ pintar(); progreso();
   try{
     const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(JSON.stringify({accion:'estado'}))});
     const j=await r.json(); const rows=(j&&j.rows)||{};
-    Object.keys(rows).forEach(f=>{ estados[f]={estado:rows[f].estado, comentario:rows[f].comentario}; });
+    Object.keys(rows).forEach(f=>{ estados[f]={estado:rows[f].estado, comentario:rows[f].comentario, actualizado:rows[f].actualizado}; });
     pintar(); progreso();
     $('#aviso').innerHTML='Toque <b>Aprobar</b> en cada publicación, o escriba el cambio y toque <b>Guardar comentario</b>. Todo le llega a UNONUEVE al instante.';
   }catch(e){ $('#aviso').textContent='No se pudo conectar para cargar lo ya aprobado. Puede revisar el contenido igual; si aprueba, vuelva a intentar con conexión.'; }
