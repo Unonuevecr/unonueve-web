@@ -72,11 +72,17 @@ textarea:focus{outline:none;border-color:var(--azul)}
 footer{color:var(--suave);font-size:13px;text-align:center;margin-top:30px}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 @media (max-width:560px){.galeria img{height:240px}.reel video,.reel img{height:360px}}
+/*DESCARGAS-CSS-INICIO*/
 .dls{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px}
-.dl{display:inline-flex;align-items:center;justify-content:center;font:600 15px var(--f-ui);text-decoration:none;border-radius:12px;padding:12px 18px;border:1px solid var(--linea);background:var(--panel);color:var(--tinta);min-height:46px}
-.dl.hd{background:var(--azul);border-color:var(--azul);color:#fff}
-.dlnota{font:13.5px/1.45 var(--f-ui);color:var(--suave,#5b6473);margin:4px 0 0}
+.dl{display:inline-flex;align-items:center;justify-content:center;font:600 15px var(--f-ui,system-ui);text-decoration:none;border-radius:12px;padding:12px 18px;border:1px solid var(--linea,#ddd);background:var(--panel,#fff);color:var(--tinta,#1B2440);min-height:46px}
+.dl.hd{background:var(--azul,#2F5BE0);border-color:var(--azul,#2F5BE0);color:#fff}
+.dlreg{font:14px/1.45 var(--f-ui,system-ui);margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg,#F4F6FB);border:1px solid var(--linea,#ddd);color:var(--gris,#5A6480)}
+.dlreg.ok{background:var(--ok-bg,#E4F5EC);border-color:var(--ok,#1F9D63);color:var(--tinta,#1B2440)}
+.dlreg.amb{background:var(--amb-bg,#FBEEDB);border-color:var(--amb,#C77A16);color:var(--tinta,#1B2440)}
+.dlhist{margin-top:6px;font-size:13.5px;color:var(--gris,#5A6480)} .dlhist ol{margin:6px 0 0;padding-left:20px}
+.dlnota{font:13.5px/1.45 var(--f-ui,system-ui);color:var(--suave,#8A93AC);margin:6px 0 0}
 @media (max-width:600px){.dls{flex-direction:column}.dl{width:100%}}
+/*DESCARGAS-CSS-FIN*/
 </style>
 </head>
 <body>
@@ -118,21 +124,35 @@ function guion(g){
     ${g.cierre?`<h4>Cierre</h4><div>${esc(g.cierre)}</div>`:''}
     ${g.nota?`<h4>Nota de producción</h4><div style="color:var(--gris)">${esc(g.nota)}</div>`:''}</div></details>`;
 }
+/*DESCARGAS-INICIO*/
 const HD_BASE="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-octubre-2026/";
-const HD={"2026-10-03": {"v": "psicoweb-sab-1-HD.mp4", "p": "psicoweb-sab-1-portada.jpg"}, "2026-10-10": {"v": "psicoweb-sab-2-HD.mp4", "p": "psicoweb-sab-2-portada.jpg"}, "2026-10-17": {"v": "psicoweb-sab-3-HD.mp4", "p": "psicoweb-sab-3-portada.jpg"}, "2026-10-24": {"v": "psicoweb-sab-4-HD.mp4", "p": "psicoweb-sab-4-portada.jpg"}, "2026-10-31": {"v": "psicoweb-sab-5-HD.mp4", "p": "psicoweb-sab-5-portada.jpg"}};
+const HD={"2026-10-01": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-02": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-03": {"v": "psicoweb-sab-1-HD.mp4", "p": "psicoweb-sab-1-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:07:25Z"]}, "2026-10-05": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-06": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-07": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-08": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-09": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-10": {"v": "psicoweb-sab-2-HD.mp4", "p": "psicoweb-sab-2-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:07:27Z"]}, "2026-10-12": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-13": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-14": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-15": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-16": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-17": {"v": "psicoweb-sab-3-HD.mp4", "p": "psicoweb-sab-3-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:07:28Z"]}, "2026-10-19": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-20": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-21": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-22": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-23": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-24": {"v": "psicoweb-sab-4-HD.mp4", "p": "psicoweb-sab-4-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:08:08Z"]}, "2026-10-26": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-27": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-28": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-29": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-30": {"s": ["2026-09-30T14:42:48Z"]}, "2026-10-31": {"v": "psicoweb-sab-5-HD.mp4", "p": "psicoweb-sab-5-portada.jpg", "s": ["2026-09-30T14:42:48Z", "2026-10-17T19:08:08Z"]}};
 const ES_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function descargas(d){
-  const h=HD[d.fecha]; const b=[];
-  if(h&&h.v) b.push(`<a class="dl hd" href="${HD_BASE+h.v}" download>⬇ Descargar video HD</a>`);
+function fcr(iso){try{return new Date(iso).toLocaleString('es-CR',{timeZone:'America/Costa_Rica',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'})}catch(_){return iso}}
+function descargas(d,e){
+  e=e||{}; const h=HD[d.fecha]||{}; const b=[];
+  const url=x=>/^https?:/.test(x)?x:(h.r?h.r:HD_BASE)+x;
+  if(h.v) b.push(`<a class="dl hd" href="${url(h.v)}" download>⬇ Descargar video HD</a>`);
   else if(d.video) b.push(`<a class="dl hd" href="${d.video}" download>⬇ Descargar video</a>`);
-  if(h&&h.p) b.push(`<a class="dl" href="${HD_BASE+h.p}" download>⬇ Portada HD</a>`);
+  if(h.p) b.push(`<a class="dl" href="${url(h.p)}" download>⬇ Portada HD</a>`);
   else if(d.portada) b.push(`<a class="dl" href="${d.portada}" download>⬇ Portada</a>`);
-  if(h&&h.z) b.push(`<a class="dl hd" href="${HD_BASE+h.z}" download>⬇ Descargar ${d.imgs.length>1?'todo el carrusel':'la imagen'} en HD (ZIP)</a>`);
-  else if(d.imgs.length) d.imgs.forEach((u,i)=>b.push(`<a class="dl" href="${u}" download>⬇ ${/\.mp4$/.test(u)?'Video':d.imgs.length>1?'Lámina '+(i+1):'Imagen'}</a>`));
+  const imgs=d.imgs||[];
+  if(h.z) b.push(`<a class="dl hd" href="${url(h.z)}" download>⬇ Descargar ${imgs.length>1?'todo el carrusel':'la imagen'} en HD (ZIP)</a>`);
+  else imgs.forEach((u,i)=>b.push(`<a class="dl" href="${u}" download>⬇ ${/\.mp4$/.test(u)?'Video':imgs.length>1?'Lámina '+(i+1):'Imagen'}</a>`));
   if(!b.length) return '';
+  const s=h.s||[]; let reg='';
+  if(s.length){
+    const ult=s[s.length-1];
+    const pidio=e.estado==='cambios'&&e.actualizado?new Date(e.actualizado):null;
+    if(pidio&&new Date(ult)>pidio) reg+=`<div class="dlreg ok">✓ Usted pidió un cambio el ${fcr(e.actualizado)}. <b>La versión corregida se subió el ${fcr(ult)}.</b> Revísela y, si está bien, toque «Aprobar».</div>`;
+    else if(pidio) reg+=`<div class="dlreg amb">Cambio pedido el ${fcr(e.actualizado)}. La corrección todavía no se ha subido.</div>`;
+    else reg+=`<div class="dlreg">Subido el ${fcr(ult)}.</div>`;
+    if(s.length>1) reg+=`<details class="dlhist"><summary>Registro de subidas (${s.length} versiones)</summary><ol>${s.map((x,i)=>`<li>${i===0?'Primera versión':'Versión '+(i+1)}: ${fcr(x)}</li>`).join('')}</ol></details>`;
+  }
   const ios=ES_IOS?`<p class="dlnota">En iPhone: toque «Descargar» y el archivo queda en la app <b>Archivos › Descargas</b>. Para pasarlo a Fotos, ábralo ahí, toque Compartir y «Guardar video» o «Guardar imagen».</p>`:'';
-  return `<div class="seccion">Descargar</div><div class="dls">${b.join('')}</div>${ios}`;
+  return `<div class="seccion">Descargar</div><div class="dls">${b.join('')}</div>${reg}${ios}`;
 }
+/*DESCARGAS-FIN*/
 function tarjeta(d){
   const e = estados[d.fecha] || {};
   const cls = e.estado==='aprobado'?'aprobado':e.estado==='cambios'?'cambios':'';
@@ -153,7 +173,7 @@ function tarjeta(d){
   const hist = d.historias ? `<div class="seccion">Historias del día</div>${historias(d.historias.replace(/^HISTORIAS[^\n]*\n?/,''))}` : '';
   return `<section class="dia ${cls}" id="d-${d.fecha}">
     <div class="dhead"><span class="fecha">${esc(d.etiqueta)}</span><div class="badges">${b.join('')}</div>${be}</div>
-    ${pieza}${descargas(d)}${texto}${guion(d.guion)}${hist}
+    ${pieza}${descargas(d,e)}${texto}${guion(d.guion)}${hist}
     <div class="acc"><div class="fila">
       <button class="btn ap" data-ap="${d.fecha}" aria-pressed="${e.estado==='aprobado'}">✓ Aprobar</button>
       <button class="btn cb" data-cb="${d.fecha}" aria-pressed="${e.estado==='cambios'}">Pedir un cambio</button></div>
