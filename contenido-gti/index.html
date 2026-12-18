@@ -74,6 +74,11 @@ footer{color:var(--suave);font-size:13px;text-align:center;margin-top:30px}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 .reel.par{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.rfig{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center}.rfig figcaption{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
 @media (max-width:560px){.galeria img,.galeria video{height:240px}.reel video,.reel img{height:360px}.reel.par video,.reel.par img{height:300px}}
+.dls{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px}
+.dl{display:inline-flex;align-items:center;justify-content:center;font:600 15px var(--f-ui);text-decoration:none;border-radius:12px;padding:12px 18px;border:1px solid var(--linea);background:var(--panel);color:var(--tinta);min-height:46px}
+.dl.hd{background:var(--azul);border-color:var(--azul);color:#fff}
+.dlnota{font:13.5px/1.45 var(--f-ui);color:var(--suave,#5b6473);margin:4px 0 0}
+@media (max-width:600px){.dls{flex-direction:column}.dl{width:100%}}
 </style>
 </head>
 <body>
@@ -115,6 +120,21 @@ function guion(g, listo){
     ${g.cierre?`<h4>Cierre</h4><div>${esc(g.cierre)}</div>`:''}
     ${g.nota?`<h4>Nota de producción</h4><div style="color:var(--gris)">${esc(g.nota)}</div>`:''}</div></details>`;
 }
+const HD_BASE="https://github.com/Unonuevecr/unonueve-web/releases/download/contenido-rebe-noviembre-2026/";
+const HD={"entrevista-24": {"v": "rebe-ent24-para-quien.mp4", "p": "rebe-ent24-para-quien-portada.jpg"}, "entrevista-25": {"v": "rebe-ent25-capitulo.mp4", "p": "rebe-ent25-capitulo-portada.jpg"}, "entrevista-26": {"v": "rebe-ent26-antes-despues.mp4", "p": "rebe-ent26-antes-despues-portada.jpg"}, "entrevista-27": {"v": "rebe-ent27-preguntas.mp4", "p": "rebe-ent27-preguntas-portada.jpg"}, "entrevista-28": {"v": "rebe-ent28-empresa.mp4", "p": "rebe-ent28-empresa-portada.jpg"}, "entrevista-29": {"v": "rebe-ent29-historias.mp4", "p": "rebe-ent29-historias-portada.jpg"}, "entrevista-30": {"v": "rebe-ent30-frases.mp4", "p": "rebe-ent30-frases-portada.jpg"}, "entrevista-31": {"v": "rebe-ent31-regalar.mp4", "p": "rebe-ent31-regalar-portada.jpg"}, "entrevista-32": {"v": "rebe-ent32-lanzamiento.mp4", "p": "rebe-ent32-lanzamiento-portada.jpg"}, "entrevista-33": {"v": "rebe-ent33-personas-clave.mp4", "p": "rebe-ent33-personas-clave-portada.jpg"}, "2026-11-02": {"v": "rebe-1103-V13.mp4", "p": "rebe-1103-V13-portada.jpg"}, "2026-11-04": {"v": "rebe-1104-V14.mp4", "p": "rebe-1104-V14-portada.jpg"}, "2026-11-06": {"v": "rebe-1106-V15.mp4", "p": "rebe-1106-V15-portada.jpg"}, "2026-11-07": {"v": "rebe-1107-V16.mp4", "p": "rebe-1107-V16-portada.jpg"}, "2026-11-08-b": {"v": "rebe-1108-3D.mp4", "p": "rebe-1108-3D-portada.jpg"}, "2026-11-09": {"v": "rebe-1109-V17.mp4", "p": "rebe-1109-V17-portada.jpg"}, "2026-11-11": {"v": "rebe-1111-V18.mp4", "p": "rebe-1111-V18-portada.jpg"}, "2026-11-16": {"v": "rebe-1116-V20.mp4", "p": "rebe-1116-V20-portada.jpg"}, "2026-11-13": {"v": "rebe-2026-11-13-V19-video.mp4", "p": "rebe-1113-V19-portada.jpg"}, "2026-11-01": {"z": "rebe-2026-11-05-LIBRO1-descarga.zip"}, "2026-11-03-b": {"z": "rebe-2026-11-03-MUYPRONTO-descarga.zip"}, "2026-11-07-b": {"z": "rebe-2026-11-07-QUETRATA-descarga.zip"}, "2026-11-08": {"z": "rebe-2026-11-08-LIBRO2-descarga.zip"}, "2026-11-09-b": {"z": "rebe-2026-11-09-FRASE-descarga.zip"}, "2026-11-13-b": {"z": "rebe-2026-11-13-DISP-descarga.zip"}, "2026-11-15": {"z": "rebe-2026-11-15-LIBRO3-descarga.zip"}, "2026-11-22": {"z": "rebe-2026-11-22-LIBRO4-descarga.zip"}};
+const ES_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function descargas(d){
+  const h=HD[d.fecha]; const b=[];
+  if(h&&h.v) b.push(`<a class="dl hd" href="${HD_BASE+h.v}" download>⬇ Descargar video HD</a>`);
+  else if(d.video) b.push(`<a class="dl hd" href="${d.video}" download>⬇ Descargar video</a>`);
+  if(h&&h.p) b.push(`<a class="dl" href="${HD_BASE+h.p}" download>⬇ Portada HD</a>`);
+  else if(d.portada) b.push(`<a class="dl" href="${d.portada}" download>⬇ Portada</a>`);
+  if(h&&h.z) b.push(`<a class="dl hd" href="${HD_BASE+h.z}" download>⬇ Descargar ${d.imgs.length>1?'todo el carrusel':'la imagen'} en HD (ZIP)</a>`);
+  else if(d.imgs.length) d.imgs.forEach((u,i)=>b.push(`<a class="dl" href="${u}" download>⬇ ${/\.mp4$/.test(u)?'Video':d.imgs.length>1?'Lámina '+(i+1):'Imagen'}</a>`));
+  if(!b.length) return '';
+  const ios=ES_IOS?`<p class="dlnota">En iPhone: toque «Descargar» y el archivo queda en la app <b>Archivos › Descargas</b>. Para pasarlo a Fotos, ábralo ahí, toque Compartir y «Guardar video» o «Guardar imagen».</p>`:'';
+  return `<div class="seccion">Descargar</div><div class="dls">${b.join('')}</div>${ios}`;
+}
 function tarjeta(d){
   const e = estados[d.fecha] || {};
   const cls = e.estado==='aprobado'?'aprobado':e.estado==='cambios'?'cambios':'';
@@ -135,7 +155,7 @@ function tarjeta(d){
   const hist = d.historias ? `<div class="seccion">Historias del día</div>${historias(d.historias.replace(/^HISTORIAS[^\n]*\n?/,''))}` : '';
   return `<section class="dia ${cls}" id="d-${d.fecha}">
     <div class="dhead"><span class="fecha">${esc(d.etiqueta)}</span><div class="badges">${b.join('')}</div>${be}</div>
-    ${d.nota?`<div class="nota">${esc(d.nota)}</div>`:''}${pieza}${texto}${guion(d.guion, !!d.video)}${hist}
+    ${d.nota?`<div class="nota">${esc(d.nota)}</div>`:''}${pieza}${descargas(d)}${texto}${guion(d.guion, !!d.video)}${hist}
     <div class="acc"><div class="fila">
       <button class="btn ap" data-ap="${d.fecha}" aria-pressed="${e.estado==='aprobado'}">✓ Aprobar</button>
       <button class="btn cb" data-cb="${d.fecha}" aria-pressed="${e.estado==='cambios'}">Pedir un cambio</button></div>
